@@ -44,7 +44,8 @@ function connect_message(
     string $freemius_link,
     bool $is_gdpr_required
 ): string {
-    return <<< HTML
+    return ('wp-fail2ban_addon_blocklist' == get_query_var('page'))
+        ? <<< HTML
 <p><b>WP fail2ban Blocklist</b> <em>requires</em> a connection to Freemius.</p>
 <style>
   p + p { margin-top: 0.5em !important; }
@@ -60,7 +61,8 @@ function connect_message(
 </ul>
 <p>Freemius already provides all these, and <i>WP fail2ban</i> already uses Freemius; why reinvent the wheel?</p>
 <p>Therefore, unlike the core <i>WP fail2ban</i> plugin, you <b>must</b> opt into Freemius for the blocklist to work.</p>
-HTML;
+HTML
+    : $msg;
 }
 
 /**
@@ -136,7 +138,9 @@ function get_blocklist_callback()
     global $wf_fs, $wpf2b_addon_blocklist_fs;
 
     if ($wf_fs) { // Not sure how, but just in case
-        if ($wpf2b_addon_blocklist_fs->can_use_premium_code() || ($wf_fs->is_registered() && $wf_fs->is_tracking_allowed())) {
+        if ($wpf2b_addon_blocklist_fs->can_use_premium_code() ||
+            ($wpf2b_addon_blocklist_fs->is_registered() && $wpf2b_addon_blocklist_fs->is_tracking_allowed()))
+        {
             require_once __DIR__.'/splash.php';
             return __NAMESPACE__.'\splash';
 

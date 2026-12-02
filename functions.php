@@ -14,8 +14,12 @@ use function org\lecklider\charles\wordpress\wp_fail2ban\wf_fs;
 
 defined('ABSPATH') or exit;
 
+/**
+ * @todo Autoloader
+ */
 require_once __DIR__.'/core.php';
 require_once __DIR__.'/classes/Coder.php';
+require_once __DIR__.'/classes/Debugger.php';
 require_once __DIR__.'/classes/Decoder.php';
 require_once __DIR__.'/classes/Encoder.php';
 require_once __DIR__.'/classes/Event.php';

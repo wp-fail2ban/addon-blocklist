@@ -225,6 +225,7 @@ class SiteHealth
                     );
 
                 } else { // woo!
+                    $results['status']      = 'good';
                     $results['description'] = sprintf(
                         '<p>%s</p>',
                         sprintf(

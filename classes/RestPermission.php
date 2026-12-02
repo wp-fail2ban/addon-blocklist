@@ -110,6 +110,7 @@ trait RestPermission
     /**
      * Get the Freemius secret key
      *
+     * @since  2.2.1    Refactor
      * @since  2.2.0    Add WP_FAIL2BAN_ADDON_BLOCKLIST_DEBUG_TRY_ALL_KEYS
      * @since  2.0.1    Return array of keys; rename
      * @since  1.1.2    Check known slugs first; make public
@@ -125,28 +126,23 @@ trait RestPermission
         $keys  = [];
         $opt   = \FS_Options::instance(WP_FS__ACCOUNTS_OPTION_NAME);
         $sites = $opt->get_option('sites');
+        $slug  = plugin_basename(WP_FAIL2BAN_ADDON_BLOCKLIST_FILE);
 
-        if (defined('WP_FAIL2BAN_ADDON_BLOCKLIST_DEBUG_TRY_ALL_KEYS') && true === WP_FAIL2BAN_ADDON_BLOCKLIST_DEBUG_TRY_ALL_KEYS) {
-            foreach ($sites as $key => $site) {
-                $keys[$key] = $site->secret_key;
-            }
-
-        } else {
-            if (isset($sites['wpf2b-addon-blocklist'])) { // Free slug?
-                $keys['wpf2b-addon-blocklist'] = $sites['wpf2b-addon-blocklist']->secret_key;
-            }
-
-            if (isset($sites['wp-fail2ban-addon-blocklist'])) { // Premium slug?
-                $keys['wp-fail2ban-addon-blocklist'] = $sites['wp-fail2ban-addon-blocklist']->secret_key;
-            }
-
-            $slug  = plugin_basename(WP_FAIL2BAN_ADDON_BLOCKLIST_DIR);
-            if ('wpf2b-addon-blocklist'       != $slug &&
-                'wp-fail2ban-addon-blocklist' != $slug)
-            { // we're called something weird
-                if (isset($sites[$slug])) {
-                    $keys[$slug] = $sites[$slug]->secret_key;
-                }
+        foreach ($sites as $key => $site) {
+            Debugger::message('%s => "%s"', $key, $site->secret_key);
+            switch ($key) {
+                case $slug:
+                case 'wpf2b-addon-blocklist': // Free slug?
+                case 'wp-fail2ban-addon-blocklist': // Premium slug?
+                    $keys[$key] = $site->secret_key;
+                    break;
+                default:
+                    if (defined('WP_FAIL2BAN_ADDON_BLOCKLIST_DEBUG_TRY_ALL_KEYS') &&
+                        true === WP_FAIL2BAN_ADDON_BLOCKLIST_DEBUG_TRY_ALL_KEYS)
+                    {
+                        $keys[$key] = $site->secret_key;
+                    }
+                    break;
             }
         }
 
@@ -177,6 +173,7 @@ trait RestPermission
     /**
      * Strip the query string.
      *
+     * @since  2.2.1    Trim trailing slash
      * @since  2.0.0    Use parse_url()
      * @since  1.0.0
      *
@@ -185,7 +182,14 @@ trait RestPermission
      */
     protected static function extract_url(string $url): string
     {
-        return parse_url($url, PHP_URL_PATH);
+        if (is_null($url = parse_url($url, PHP_URL_PATH))) {
+            $url = ''; // In theory this can't happen but let's handle it just in case
+        }
+        Debugger::message('Raw URL is "%s"', $url);
+
+        $url = rtrim($url, '/');
+
+        return $url;
     }
 
     /**
@@ -204,19 +208,20 @@ trait RestPermission
     {
         $sks  = self::get_secret_keys();
         $url  = self::extract_url($_SERVER['REQUEST_URI']);
+        Debugger::message('URL is "%s"', $url);
 
         foreach ($sks as $slug => $sk) {
             $hmac = self::hmac($sk, 'GET', $url, $nonce);
             if ($digest === $hmac) {
-                if (defined('WP_FAIL2BAN_ADDON_BLOCKLIST_DEBUG') && true === WP_FAIL2BAN_ADDON_BLOCKLIST_DEBUG) {
-                    Syslog::single(LOG_DEBUG, sprintf('(%s) Using secret key "%s"', WP_FAIL2BAN_ADDON_BLOCKLIST_MESSAGE_SLUG, $slug));
-                }
+                Debugger::message('Using secret key "%s"', $slug);
                 return true;
+
+            } else {
+                Debugger::message('Not using secret key "%s" (%s != %s)', $slug, $digest, $hmac);
             }
         }
-        if (defined('WP_FAIL2BAN_ADDON_BLOCKLIST_DEBUG') && true === WP_FAIL2BAN_ADDON_BLOCKLIST_DEBUG) {
-            Syslog::single(LOG_DEBUG, sprintf('(%s) No matching secret key', WP_FAIL2BAN_ADDON_BLOCKLIST_MESSAGE_SLUG));
-        }
+
+        Debugger::message('No matching secret key');
 
         return false;
     }
@@ -262,6 +267,7 @@ trait RestPermission
     protected static function hmac(string $secret, string $method, string $url, int $nonce = 0, string $message = ''): string
     {
         $data = join(':', [$method, $url, $nonce, $message]);
+        Debugger::message('hmac data "%s"', $data);
         $data = hash_hmac('sha256', $data, $secret, true);
         $data = base64_encode($data);
 
