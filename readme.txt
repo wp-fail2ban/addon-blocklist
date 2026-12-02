@@ -5,7 +5,7 @@ Plugin URI: https://addons.wp-fail2ban.com/blocklist/
 Tags: fail2ban, security, blocklist
 Requires at least: 4.9
 Tested up to: 6.0
-Stable tag: 2.0.0
+Stable tag: 2.0.1
 Requires PHP: 7.4
 License: GPLv3 or later
 License URI: https://www.gnu.org/licenses/gpl-3.0.html
@@ -57,6 +57,11 @@ Details of the configuration steps can be found [here](https://life-with.wp-fail
 
 == Changelog ==
 
+= 2.0.1 =
+* Fix harmless warning in dashboard widget; appears only before first polling.
+* Fix REST authentication when both free and premium installed.
+* Fix help links.
+
 = 2.0.0 =
 * **IPv6 support.**
 * Change filter filenames to start with `wpf2b-` instead of `wordpress-`.
@@ -84,6 +89,9 @@ Details of the configuration steps can be found [here](https://life-with.wp-fail
 * First WordPress directory release.
 
 == Upgrade Notice ==
+
+= 2.0.1 =
+This is a bugfix release. You do not need to update your filters from 2.0.0.
 
 = 2.0.0 =
 This is a feature release. Please update your filters from 1.0.0. Please note that the filter files have been renamed.

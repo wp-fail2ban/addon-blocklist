@@ -107,7 +107,7 @@ trait RestGetPremium
     protected static function filterRows4(array $rows): array
     {
         return array_filter($rows, function ($row) {
-            return (false !== strpos($row->addr, '.'));
+            return (!is_null($row->addr) && false !== strpos($row->addr, '.'));
         });
     }
 
@@ -122,7 +122,7 @@ trait RestGetPremium
     protected static function filterRows6(array $rows): array
     {
         return array_filter($rows, function ($row) {
-            return (false !== strpos($row->addr, ':'));
+            return (!is_null($row->addr) && false !== strpos($row->addr, ':'));
         });
     }
 

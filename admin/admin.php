@@ -75,7 +75,7 @@ function get_extra_spash_info(): string
     if (current_user_can('manage_options')) {
         $sk = '';
         try {
-            RestRoute::get_secret_key();
+            RestRoute::get_secret_keys();
             $html .= '<span class="ok">Secret Key OK.</span>';
 
         } catch (\RuntimeException $e) {

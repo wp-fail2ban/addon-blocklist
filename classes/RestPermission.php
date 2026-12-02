@@ -79,36 +79,43 @@ trait RestPermission
     /**
      * Get the Freemius secret key
      *
+     * @since  2.0.1    Return array of keys; rename
      * @since  1.1.2    Check known slugs first; make public
      * @since  1.1.1    Handle differing slugs
      * @since  1.0.0
      *
      * @throws \RuntimeException
      *
-     * @return string
+     * @return array
      */
-    public static function get_secret_key(): string
+    public static function get_secret_keys(): array
     {
+        $keys  = [];
         $opt   = \FS_Options::instance(WP_FS__ACCOUNTS_OPTION_NAME);
         $sites = $opt->get_option('sites');
 
         if (isset($sites['wpf2b-addon-blocklist'])) { // Free slug?
-            $site = $sites['wpf2b-addon-blocklist'];
-
-        } elseif (isset($sites['wp-fail2ban-addon-blocklist'])) { // Premium slug?
-            $site = $sites['wp-fail2ban-addon-blocklist'];
-
-        } else { // Last chance - whatever we're called now
-            $slug  = plugin_basename(WP_FAIL2BAN_ADDON_BLOCKLIST_DIR);
-            $site  = $sites[$slug] ?? null;
+            $keys[] = $sites['wpf2b-addon-blocklist']->secret_key;
         }
 
-        if (is_object($site)) {
-            return $site->secret_key;
+        if (isset($sites['wp-fail2ban-addon-blocklist'])) { // Premium slug?
+            $keys[] = $sites['wp-fail2ban-addon-blocklist']->secret_key;
+        }
 
-        } else {
+        $slug  = plugin_basename(WP_FAIL2BAN_ADDON_BLOCKLIST_DIR);
+        if ('wpf2b-addon-blocklist'       != $slug &&
+            'wp-fail2ban-addon-blocklist' != $slug)
+        { // we're called something weird
+            if (isset($sites[$slug])) {
+                $keys[] = $sites[$slug]->secret_key;
+            }
+        }
+
+        if (empty($keys)) {
             throw new \RuntimeException('Cannot find secret key');
         }
+
+        return $keys;
     }
 
     /**
@@ -143,6 +150,7 @@ trait RestPermission
     }
 
     /**
+     * @since  2.0.1    Refactor for multiple keys
      * @since  1.0.0
      *
      * @param  string   $digest
@@ -154,14 +162,21 @@ trait RestPermission
      */
     protected static function check_read_hmac(string $digest, int $nonce): bool
     {
-        $sk   = self::get_secret_key();
+        $sks  = self::get_secret_keys();
         $url  = self::extract_url($_SERVER['REQUEST_URI']);
-        $hmac = self::hmac($sk, 'GET', $url, $nonce);
 
-        return ($digest === $hmac);
+        foreach ($sks as $sk) {
+            $hmac = self::hmac($sk, 'GET', $url, $nonce);
+            if ($digest === $hmac) {
+                return true;
+            }
+        }
+
+        return false;
     }
 
     /**
+     * @since  2.0.1    Refactor for multiple keys
      * @since  1.0.0
      *
      * @param  string   $digest
@@ -173,16 +188,19 @@ trait RestPermission
      */
     protected static function check_write_hmac(string $digest, int $nonce): bool
     {
-        if (is_null($body = file_get_contents('php://input'))) {
-            return false;
-
-        } else {
-            $sk   = self::get_secret_key();
+        if (!is_null($body = file_get_contents('php://input'))) {
+            $sks  = self::get_secret_keys();
             $url  = self::extract_url($_SERVER['REQUEST_URI']);
-            $hmac = self::hmac($sk, 'POST', $url, $nonce, $body);
 
-            return ($digest === $hmac);
+            foreach ($sks as $sk) {
+                $hmac = self::hmac($sk, 'POST', $url, $nonce, $body);
+                if ($digest === $hmac) {
+                    return true;
+                }
+            }
         }
+
+        return false;
     }
 
     /**

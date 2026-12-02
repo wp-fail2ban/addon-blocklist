@@ -32,11 +32,38 @@ class TabSettingsFree extends TabLoggingBase
     /**
      * {@inheritDoc}
      */
-    const HELP_LINK_REFERENCE = 'https://docs.wp-fail2ban.com/projects/wp-fail2ban-blocklist/en/latest/';
+    const HELP_LINK_REFERENCE = 'https://docs.wp-fail2ban.com/projects/wp-fail2ban-blocklist/en/'.WP_FAIL2BAN_ADDON_BLOCKLIST_VER_SHORT;
     /**
      * {@inheritDoc}
      */
     const HELP_LINK_SUPPORT = 'https://forums.invis.net/c/wp-fail2ban-blocklist/support/';
+
+    /**
+     * Link to documentation for WPf2b < 5.0
+     *
+     * @since  2.0.1    Override base
+     *
+     * @param  string   $define
+     *
+     * @return string
+     */
+    protected function doc_link(string $define): string
+    {
+        if (version_compare('WP_FAIL2BAN_VER_SHORT', '5.0', '>=')) {
+            return parent::doc_link($define);
+
+        } else {
+            $link = <<< HTML
+<a href="%s/defines/constants/%s.html"
+   style="text-decoration: none;"
+   target="_blank"
+   title="%s">%s<span class="dashicons dashicons-external"
+                      style="vertical-align: text-bottom"></span></a>
+HTML;
+
+            return sprintf($link, self::HELP_LINK_REFERENCE, $define, __('Documentation', 'wp-fail2ban'), $define);
+        }
+    }
 
     /**
      * {@inheritDoc}
@@ -90,7 +117,7 @@ class TabSettingsFree extends TabLoggingBase
             $this->help_entry('ignore-ips', [
                 __('A list of full IPv4 addresses in CIDR notation (/32 is assumed if missing), and/or IPv6 addresses (/128 is assumed if missing).', WP_FAIL2BAN_ADDON_BLOCKLIST_I18N),
                 __('Lines starting with "#" are comments.', WP_FAIL2BAN_ADDON_BLOCKLIST_I18N),
-                __('<strong>NB:</strong> Abbreviated CIDR like <code>127/8</code> is not supported.', WP_FAIL2BAN_ADDON_BLOCKLIST_I18N)
+                __('<strong>NB:</strong> Abbreviated CIDR like <code>127/8</code> is not supported. IPv6 addresses require <i>WP fail2ban</i> 5.0 or later.', WP_FAIL2BAN_ADDON_BLOCKLIST_I18N)
             ])
         ]);
         $this->add_help_tab('advanced', [

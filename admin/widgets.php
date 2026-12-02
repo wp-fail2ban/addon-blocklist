@@ -105,8 +105,8 @@ SELECT COUNT({$addrField})
  WHERE %d = LENGTH({$addrField})
    AND ID > %d;
 SQL;
-        $inet4 = $wpdb->get_var(sprintf($sql, 4, $opt['last']['GET']['id']));
-        $inet6 = $wpdb->get_var(sprintf($sql, 16, $opt['last']['GET']['id']));
+        $inet4 = $wpdb->get_var(sprintf($sql, 4, $opt['last']['GET']['id'] ?? PHP_INT_MAX));
+        $inet6 = $wpdb->get_var(sprintf($sql, 16, $opt['last']['GET']['id'] ?? PHP_INT_MAX));
     } else {
         $inet4 = strlen(get_site_option(WP_FAIL2BAN_ADDON_BLOCKLIST_EVENTS_IP4, '')) / 16;
         $inet6 = strlen(get_site_option(WP_FAIL2BAN_ADDON_BLOCKLIST_EVENTS_IP6, '')) / 24;

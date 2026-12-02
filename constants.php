@@ -10,10 +10,10 @@ namespace com\wp_fail2ban\addons\Blocklist;
 // @codeCoverageIgnoreStart
 
 if (!defined('WP_FAIL2BAN_ADDON_BLOCKLIST_VER')) {
-    define('WP_FAIL2BAN_ADDON_BLOCKLIST_VER', '2.0.0');
+    define('WP_FAIL2BAN_ADDON_BLOCKLIST_VER', '2.0.1');
 }
 if (!defined('WP_FAIL2BAN_ADDON_BLOCKLIST_VER_SHORT')) {
-    define('WP_FAIL2BAN_ADDON_BLOCKLIST_VER_SHORT', '2');
+    define('WP_FAIL2BAN_ADDON_BLOCKLIST_VER_SHORT', '2.0');
 }
 if (!defined('WP_FAIL2BAN_ADDON_BLOCKLIST_I18N')) {
     define('WP_FAIL2BAN_ADDON_BLOCKLIST_I18N', 'wp-fail2ban-addon-blocklist');
@@ -41,7 +41,8 @@ if (!defined('WP_FAIL2BAN_ADDON_BLOCKLIST_STATS_DEFAULT')) {
         'last' => [
             'GET' => [
                 'time' => null,
-                'count' => null
+                'count' => null,
+                'id' => PHP_INT_MAX
             ],
             'POST' => [
                 'time' => null,
