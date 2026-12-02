@@ -385,7 +385,7 @@ abstract class RestRoute
             $cls = strtoupper($args['class']);
             $facility = "WP_FAIL2BAN_PLUGIN_{$cls}_LOG";
         } else {
-            $facility = 'WPF2B_FACILITY_LOG_AUTH';
+            $facility = 'WP_FAIL2BAN_AUTH_LOG';
         }
 
         return $facility;

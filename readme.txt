@@ -5,7 +5,7 @@ Plugin URI: https://addons.wp-fail2ban.com/blocklist/
 Tags: fail2ban, security, blocklist
 Requires at least: 4.9
 Tested up to: 5.9
-Stable tag: 1.0.1
+Stable tag: 1.0.2
 Requires PHP: 7.4
 License: GPLv3 or later
 License URI: https://www.gnu.org/licenses/gpl-3.0.html
@@ -52,6 +52,9 @@ Details of the configuration steps can be found [here](https://life-with.wp-fail
 
 == Changelog ==
 
+= 1.0.2 =
+* Minor bugbix.
+
 = 1.0.1 =
 * Minor bugbix.
 
@@ -59,6 +62,9 @@ Details of the configuration steps can be found [here](https://life-with.wp-fail
 * First WordPress directory release.
 
 == Upgrade Notice ==
+
+= 1.0.2 =
+This is a bugfix release. You do not need to update your filters from 1.0.0.
 
 = 1.0.1 =
 This is a bugfix release. You do not need to update your filters from 1.0.0.
