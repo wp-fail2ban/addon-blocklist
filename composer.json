@@ -1,0 +1,24 @@
+{
+	"repositories": [
+		{
+			"type": "vcs",
+			"url": "git@github.com:/wp-fail2ban/lib-activation.git"
+		},
+		{
+			"type": "vcs",
+			"url": "git@github.com:/wp-fail2ban/lib-logobox.git"
+		}
+	],
+	"require": {
+		"wp-fail2ban/lib-activation": "^2.1",
+		"wp-fail2ban/lib-logobox": "1.0.0"
+	},
+	"autoload": {
+		"psr-4": {
+			"WP_fail2ban\\Addon\\Blocklist\\": "."
+		}
+	},
+	"config": {
+		"classmap-authoritative": true
+	}
+}

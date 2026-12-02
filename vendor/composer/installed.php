@@ -1,0 +1,41 @@
+<?php return array(
+    'root' => array(
+        'name' => '__root__',
+        'pretty_version' => 'dev-develop',
+        'version' => 'dev-develop',
+        'reference' => '654666d8eed83339d4a7468d2a5ec6b06613d900',
+        'type' => 'library',
+        'install_path' => __DIR__ . '/../../',
+        'aliases' => array(),
+        'dev' => true,
+    ),
+    'versions' => array(
+        '__root__' => array(
+            'pretty_version' => 'dev-develop',
+            'version' => 'dev-develop',
+            'reference' => '654666d8eed83339d4a7468d2a5ec6b06613d900',
+            'type' => 'library',
+            'install_path' => __DIR__ . '/../../',
+            'aliases' => array(),
+            'dev_requirement' => false,
+        ),
+        'wp-fail2ban/lib-activation' => array(
+            'pretty_version' => '2.1.1',
+            'version' => '2.1.1.0',
+            'reference' => '004ad4372b8bdf76ff36f1dfef720c0ef425c970',
+            'type' => 'library',
+            'install_path' => __DIR__ . '/../wp-fail2ban/lib-activation',
+            'aliases' => array(),
+            'dev_requirement' => false,
+        ),
+        'wp-fail2ban/lib-logobox' => array(
+            'pretty_version' => '1.0.0',
+            'version' => '1.0.0.0',
+            'reference' => '790515af814bf9e1769a3d16ac4fc87ab6abb122',
+            'type' => 'library',
+            'install_path' => __DIR__ . '/../wp-fail2ban/lib-logobox',
+            'aliases' => array(),
+            'dev_requirement' => false,
+        ),
+    ),
+);

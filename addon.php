@@ -2,20 +2,23 @@
 /*
  * Plugin Name: WP fail2ban Blocklist
  * Plugin URI: https://addons.wp-fail2ban.com/blocklist/
- * Description: A collaborative preemptive blocklist. Stop 'bots before they attack.
+ * Description: A collaborative preemptive blocklist.
  * Text Domain: wpf2b-addon-blocklist
- * Version: 2.2.2
+ * Version: 3.0.0
  * Author: Charles Lecklider
  * Author URI: https://invis.net/
  * License: GPLv3
  * SPDX-License-Identifier: GPL-3.0
+ * Requires at least: 6.2
  * Requires PHP: 7.4
+ * Requires Plugins: wp-fail2ban
  * Network: true
  *
-  */
+ * @fs_ignore /admin/, /classes/, /feature/, /vendor/
+ */
 
 /*
- *  Copyright 2020-25  Charles Lecklider  (email : wordpress@invis.net)
+ *  Copyright 2020-  Charles Lecklider  (email : wordpress@invis.net)
  *
  *  This program is free software: you can redistribute it and/or modify
  *  it under the terms of the GNU General Public License as published by
@@ -45,13 +48,17 @@
  *
  * @package wp-fail2ban-addon-blocklist
  */
-namespace com\wp_fail2ban\addons\Blocklist;
+namespace WP_fail2ban\Addon\Blocklist;
 
 // @codeCoverageIgnoreStart
 
 defined('ABSPATH') or exit;
 
 require_once __DIR__.'/constants.php';
-
+$autoload = is_file(__DIR__.'/vendor/autoload.php')
+    ? __DIR__.'/vendor/autoload.php'
+    : dirname(__DIR__).'/vendor/autoload.php';
+require_once $autoload;
 require_once __DIR__.'/freemius.php';
 
+// @codeCoverageIgnoreEnd
