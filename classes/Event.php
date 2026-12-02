@@ -18,7 +18,7 @@ defined('ABSPATH') or exit;
  */
 abstract class Event
 {
-    const MAX_EVENTS = 16384;
+    const MAX_EVENTS = 16384 * 16;
 
     /**
      * Save Event
@@ -99,15 +99,17 @@ abstract class Event
 
         return (is_multisite() || $testing)
             ? sprintf(
-                "UPDATE `{$wpdb->sitemeta}` SET meta_value = SUBSTRING(meta_value FROM %d) WHERE meta_key = '%s' AND site_id = %d;",
-                self::MAX_EVENTS * -16,
+                "UPDATE `{$wpdb->sitemeta}` SET meta_value = SUBSTRING(meta_value FROM 16 FOR %d) WHERE meta_key = '%s' AND LENGTH(meta_value) >= %d AND site_id = %d;",
+                self::MAX_EVENTS - 16,
                 WP_FAIL2BAN_ADDON_BLOCKLIST_EVENTS_IP4,
+                self::MAX_EVENTS,
                 get_current_network_id()
             )
             : sprintf(
-                "UPDATE `{$wpdb->options}` SET option_value = SUBSTRING(option_value FROM %d) WHERE option_name = '%s';",
-                self::MAX_EVENTS * -16,
-                WP_FAIL2BAN_ADDON_BLOCKLIST_EVENTS_IP4
+                "UPDATE `{$wpdb->options}` SET option_value = SUBSTRING(option_value FROM 16 FOR %d) WHERE option_name = '%s' AND LENGTH(option_value) >= %d;",
+                self::MAX_EVENTS - 16,
+                WP_FAIL2BAN_ADDON_BLOCKLIST_EVENTS_IP4,
+                self::MAX_EVENTS
             );
     }
 
@@ -130,9 +132,9 @@ abstract class Event
             // TODO: major problem!
             error_log('Cannot start transaction'); // @codeCoverageIgnore
 
-        } elseif (1 === $wpdb->query($write_sql) &&
-                  1 === $wpdb->query($trim_sql))
-        {
+        } elseif (1 === $wpdb->query($write_sql)) {
+            $wpdb->query($trim_sql); // usually does nothing
+
             return (1 === $wpdb->query('COMMIT;'));
 
         } else {

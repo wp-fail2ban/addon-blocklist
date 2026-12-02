@@ -357,7 +357,7 @@ abstract class RestRoute
             self::handleGetFree($request, $last_id, $results, $cur_time);
         }
 
-        self::update_stats('GET', strlen($results ?? '')/16);
+        self::update_stats('GET', intval(strlen($results ?? '')/16));
 
         return [
             'last_id' => intval($last_id),

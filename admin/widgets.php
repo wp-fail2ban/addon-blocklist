@@ -47,16 +47,19 @@ function get_list_item_data(array $last, array $total): array
  *
  * @return string
  */
-function get_list_item(string $direction, string $what, array $last, array $total): string
+function get_list_item(string $direction, string $what, array $last, array $total, int $pending = null): string
 {
     $args = get_list_item_data($last, $total);
     $what .= (1 != $args['last']['entries']) ? 's' : '';
+    if (!is_null($pending)) {
+        $pending = ', <span class="queued">'.$pending.'</span> queued';
+    }
 
     return <<< HTML
     <li class="${direction}load wp-clearfix">
       <div class="info">
         <div class="dashicons"><span class="dashicons-${direction}load"></span></div>
-        <div><span class="last"><span class="num last-entries">{$args['last']['entries']}</span> $what</span><br><span class="total"><span class="num total-entries">{$args['total']['entries']}</span> total</span></div>
+        <div><span class="last"><span class="num last-entries">{$args['last']['entries']}</span> $what</span><br><span class="total"><span class="num total-entries">{$args['total']['entries']}</span> total${pending}</span></div>
       </div>
       <div class="date-time">
         <span class="dt last-dt">{$args['last']['dt']}</span><br>
@@ -79,9 +82,10 @@ function dashboard_widget_summary(): void
     $fs = Freemius\wpf2b_addon_blocklist_fs();
     if ($fs && $fs->is_registered() && $fs->is_tracking_allowed()) {
         $opt = get_site_option(WP_FAIL2BAN_ADDON_BLOCKLIST_STATS, WP_FAIL2BAN_ADDON_BLOCKLIST_STATS_DEFAULT);
+        $evt = get_site_option(WP_FAIL2BAN_ADDON_BLOCKLIST_EVENTS_IP4, '');
 
         $html  = "<ul>\n";
-        $html .= get_list_item('up', 'event', $opt['last']['GET'] ?? [], $opt['total']['GET'] ?? []);
+        $html .= get_list_item('up', 'event', $opt['last']['GET'] ?? [], $opt['total']['GET'] ?? [], strlen($evt)/16);
         $html .= get_list_item('down', 'IP', $opt['last']['POST'] ?? [], $opt['total']['POST'] ?? []);
         $html .= "</ul>\n";
 
@@ -108,8 +112,10 @@ function heartbeat_received(array $response, array $data, string $screen_id): ar
 {
     if ('wp_fail2ban_addon_blocklist_summary' == ($data['wp_fail2ban_addon_blocklist'] ?? null)) {
         $opt = get_site_option(WP_FAIL2BAN_ADDON_BLOCKLIST_STATS, WP_FAIL2BAN_ADDON_BLOCKLIST_STATS_DEFAULT);
+        $que = get_site_option(WP_FAIL2BAN_ADDON_BLOCKLIST_EVENTS_IP4, '');
+        $queued = intval(strlen($que) / 16);
         $response['wp-fail2ban-addon-blocklist-summary'] = [
-            'upload' => get_list_item_data($opt['last']['GET'] ?? [], $opt['total']['GET'] ?? []),
+            'upload' => array_merge(get_list_item_data($opt['last']['GET'] ?? [], $opt['total']['GET'] ?? []), ['queued' => $queued]),
             'download' => get_list_item_data($opt['last']['POST'] ?? [], $opt['total']['POST'] ?? [])
         ];
     }
