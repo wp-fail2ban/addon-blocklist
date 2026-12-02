@@ -61,7 +61,7 @@ class BlocklistCard extends StatusCard {
 	/**
 	 * Whether Freemius opt-in (or premium code) allows the Blocklist to run.
 	 *
-	 * Same condition as Init::plugins_loaded__early().
+	 * Same Freemius-ready condition Init uses to gate network participation.
 	 *
 	 * @since  3.0.0
 	 * @throws void

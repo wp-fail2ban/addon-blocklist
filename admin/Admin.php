@@ -15,6 +15,7 @@ use WP_fail2ban\Addon\Blocklist\wpf2b\Port;
 use WP_fail2ban\Lib\LogoBox\LogoBox;
 
 use function WP_fail2ban\Addon\Blocklist\Freemius\wpf2b_addon_blocklist_fs;
+use function WP_fail2ban\Addon\Blocklist\Freemius\wpf2b_addon_blocklist_fs_is_ready;
 
 defined( 'ABSPATH' ) or exit; // @codeCoverageIgnore
 
@@ -77,20 +78,10 @@ class Admin {
 	 * @return  callable
 	 */
 	protected function get_blocklist_callback() {
-		global $wf_fs, $wpf2b_addon_blocklist_fs;
+		global $wf_fs;
 
 		if ( $wf_fs instanceof \Freemius ) { // Not sure how, but just in case
-			$freemius_ready = $wpf2b_addon_blocklist_fs->can_use_premium_code()
-				|| ( $wpf2b_addon_blocklist_fs->is_registered() && $wpf2b_addon_blocklist_fs->is_tracking_allowed() );
-			/**
-			 * @param bool     $freemius_ready
-			 * @param \Freemius $fs
-			 */
-			$freemius_ready = (bool) apply_filters(
-				'WP_fail2ban.addon.blocklist:freemius_ready',
-				$freemius_ready,
-				$wpf2b_addon_blocklist_fs
-			);
+			$freemius_ready = wpf2b_addon_blocklist_fs_is_ready();
 
 			if ( $freemius_ready ) {
 				return array( $this, 'splash' );
@@ -159,7 +150,7 @@ class Admin {
 	 * @param   bool   $is_gdpr_required
 	 * @return  string
 	 */
-	public function connect_message(
+	public static function connect_message(
 		string $msg,
 		string $first_name,
 		string $plugin_name,
@@ -168,7 +159,7 @@ class Admin {
 		string $freemius_link,
 		bool $is_gdpr_required
 	): string {
-		if ( 'wp-fail2ban_addon_blocklist' !== get_query_var( 'page' ) ) {
+		if ( 'wp-fail2ban_addon_blocklist' !== ( $_GET['page'] ?? '' ) ) {
 			return $msg;
 		}
 

@@ -14,6 +14,7 @@ use WP_fail2ban\Addon\Blocklist\lib\SiteHealth;
 use WP_fail2ban\Addon\Blocklist\lib\actions\WordPress as WordPressActions;
 use WP_fail2ban\Addon\Blocklist\wpf2b\Port;
 use WP_fail2ban\Addon\Blocklist\wpf2b\Subscription;
+use function WP_fail2ban\Addon\Blocklist\Freemius\wpf2b_addon_blocklist_fs_is_ready;
 
 defined( 'ABSPATH' ) or exit; // @codeCoverageIgnore
 
@@ -45,21 +46,9 @@ class Init implements InitInterface {
 			add_action( 'rest_api_init',  array( WordPressActions::class, 'rest_api_init_teapot' ) );
 
 		} else {
-			$freemius_ready = $wpf2b_addon_blocklist_fs->can_use_premium_code()
-				|| ( $wpf2b_addon_blocklist_fs->is_registered() && $wpf2b_addon_blocklist_fs->is_tracking_allowed() );
-			/**
-			 * Whether Freemius is far enough along for the add-on to boot.
-			 *
-			 * Playground smoke sets this true without a live Freemius account.
-			 *
-			 * @param bool     $freemius_ready
-			 * @param \Freemius $fs
-			 */
-			$freemius_ready = (bool) apply_filters(
-				'WP_fail2ban.addon.blocklist:freemius_ready',
-				$freemius_ready,
-				$wpf2b_addon_blocklist_fs
-			);
+			add_action( 'init', array( $this, 'init_admin' ) );
+
+			$freemius_ready = wpf2b_addon_blocklist_fs_is_ready();
 
 			if ( $freemius_ready ) {
 				$this->plugins_loaded__early__hooks();
@@ -142,7 +131,23 @@ class Init implements InitInterface {
 	}
 
 	/**
-	 * Hook: init
+	 * Admin UI: menu, widgets, Freemius connect / splash.
+	 *
+	 * Not gated on Freemius opt-in — otherwise there is no connect page.
+	 * Note that we need to call this from init, not admin_init.
+	 *
+	 * @since  3.0.1
+	 *
+	 * @return void
+	 */
+	public function init_admin(): void {
+		if ( is_admin() ) {
+			admin\Admin::getInstance();
+		}
+	}
+
+	/**
+	 * Hook: init — network participation (Freemius-ready only)
 	 *
 	 * @since  1.0.0
 	 *
@@ -156,10 +161,6 @@ class Init implements InitInterface {
 		 * @since  2.1.0    Add our tests to Site Health
 		 */
 		add_filter( 'site_status_tests', array( SiteHealth::class, 'get_tests' ) );
-
-		if ( is_admin() ) {
-			admin\Admin::getInstance();
-		}
 	}
 
 	/**

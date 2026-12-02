@@ -13,7 +13,7 @@ defined('ABSPATH') or exit;
 // @codeCoverageIgnoreStart
 
 if (!defined('WP_FAIL2BAN_ADDON_BLOCKLIST_VER')) {
-    define('WP_FAIL2BAN_ADDON_BLOCKLIST_VER', '3.0.0');
+    define('WP_FAIL2BAN_ADDON_BLOCKLIST_VER', '3.0.1');
 }
 if (!defined('WP_FAIL2BAN_ADDON_BLOCKLIST_VER_SHORT')) {
     define('WP_FAIL2BAN_ADDON_BLOCKLIST_VER_SHORT', '3');

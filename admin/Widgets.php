@@ -12,6 +12,7 @@ use WP_fail2ban\Addon\Blocklist\lib\BlocklistStatus;
 use WP_fail2ban\Addon\Blocklist\lib\HealthProbe;
 use WP_fail2ban\Addon\Blocklist\lib\SingletonTrait;
 use function WP_fail2ban\Addon\Blocklist\Freemius\wpf2b_addon_blocklist_fs;
+use function WP_fail2ban\Addon\Blocklist\Freemius\wpf2b_addon_blocklist_fs_is_ready;
 
 defined( 'ABSPATH' ) or exit; // @codeCoverageIgnore
 
@@ -36,11 +37,13 @@ class Widgets {
 	public const CONTACT_STALE_AFTER = 7 * 86400;
 
 	protected function initialize(): void {
-        // phpcs:disable Generic.Functions.FunctionCallArgumentSpacing
-		add_action( 'wp_dashboard_setup',         array( $this, 'wp_dashboard_setup' ) );
-		add_action( 'wp_network_dashboard_setup', array( $this, 'wp_dashboard_setup' ) );
-		add_filter( 'heartbeat_received',         array( $this, 'heartbeat_received' ), 10, 3 );
-        // phpcs:enable
+		if ( wpf2b_addon_blocklist_fs_is_ready() ) {
+            // phpcs:disable Generic.Functions.FunctionCallArgumentSpacing
+			add_action( 'wp_dashboard_setup',         array( $this, 'wp_dashboard_setup' ) );
+			add_action( 'wp_network_dashboard_setup', array( $this, 'wp_dashboard_setup' ) );
+			add_filter( 'heartbeat_received',         array( $this, 'heartbeat_received' ), 10, 3 );
+            // phpcs:enable
+		}
 	}
 
 	/**

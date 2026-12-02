@@ -163,6 +163,38 @@ function wpf2b_addon_blocklist_parent_supported(): bool
 }
 
 /**
+ * Whether Freemius is ready.
+ * 
+ * @since   3.0.1
+ *
+ * @return  bool
+ */
+function wpf2b_addon_blocklist_fs_is_ready(): bool
+{
+    global $wf_fs, $wpf2b_addon_blocklist_fs;
+
+    $freemius_ready =
+        ($wf_fs instanceof \Freemius &&
+             ($wf_fs->can_use_premium_code() ||
+             ($wf_fs->is_registered() && $wf_fs->is_tracking_allowed()))) ||
+        ($wpf2b_addon_blocklist_fs instanceof \Freemius &&
+             ($wpf2b_addon_blocklist_fs->can_use_premium_code() ||
+             ($wpf2b_addon_blocklist_fs->is_registered() && $wpf2b_addon_blocklist_fs->is_tracking_allowed())));
+
+    /**
+     * @param bool     $freemius_ready
+     * @param \Freemius $fs
+     */
+    $freemius_ready = (bool) apply_filters(
+        'WP_fail2ban.addon.blocklist:freemius_ready',
+        $freemius_ready,
+        $wpf2b_addon_blocklist_fs
+    );
+
+    return $freemius_ready;
+}
+
+/**
  * Freemius init
  *
  * @since   1.0.0
@@ -189,6 +221,7 @@ function wpf2b_addon_blocklist_fs_init(): void
             global $wf_fs;
 
             $permissions['wpf2b-blocklist'] = [
+                'id'         => 'wpf2b-blocklist',
                 'icon-class' => 'dashicons dashicons-share',
                 'label'      => $wf_fs->get_text_inline('Share WP fail2ban Events', 'wpf2b-blocklist'),
                 'desc'       => $wf_fs->get_text_inline('Sharing events is what makes the Blocklist work', 'permissions-wpf2b-blocklist'),

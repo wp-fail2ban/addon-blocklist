@@ -9,6 +9,7 @@ namespace WP_fail2ban\Addon\Blocklist\admin;
 
 use WP_fail2ban\Addon\Blocklist\lib\SingletonTrait;
 use WP_fail2ban\Addon\Blocklist\wpf2b\Port;
+use function WP_fail2ban\Addon\Blocklist\Freemius\wpf2b_addon_blocklist_fs_is_ready;
 
 defined( 'ABSPATH' ) or exit;
 
@@ -18,11 +19,13 @@ class Settings {
 	use SingletonTrait;
 
 	protected function initialize(): void {
-		add_filter( 'wp_fail2ban_init_tabs', array( $this, 'init_tabs' ) );
+		if ( wpf2b_addon_blocklist_fs_is_ready() ) {
+			add_filter( 'wp_fail2ban_init_tabs', array( $this, 'init_tabs' ) );
 
-		$port = Port::tryGet();
-		if ( null !== $port ) {
-			add_filter( $port->settingsTabsFilter(), array( $this, 'settings' ), 100 );
+			$port = Port::tryGet();
+			if ( null !== $port ) {
+				add_filter( $port->settingsTabsFilter(), array( $this, 'settings' ), 100 );
+			}
 		}
 	}
 

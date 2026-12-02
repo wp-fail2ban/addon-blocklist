@@ -19,6 +19,7 @@
 		}
 	},
 	"config": {
+		"autoloader-suffix": "WPf2bAddonBlocklist",
 		"classmap-authoritative": true
 	}
 }

@@ -4,7 +4,7 @@
 
 namespace Composer\Autoload;
 
-class ComposerStaticInitd161764f079f9ff667067356370d4a44
+class ComposerStaticInitWPf2bAddonBlocklist
 {
     public static $prefixLengthsPsr4 = array (
         'W' =>
@@ -91,9 +91,9 @@ class ComposerStaticInitd161764f079f9ff667067356370d4a44
     public static function getInitializer(ClassLoader $loader)
     {
         return \Closure::bind(function () use ($loader) {
-            $loader->prefixLengthsPsr4 = ComposerStaticInitd161764f079f9ff667067356370d4a44::$prefixLengthsPsr4;
-            $loader->prefixDirsPsr4 = ComposerStaticInitd161764f079f9ff667067356370d4a44::$prefixDirsPsr4;
-            $loader->classMap = ComposerStaticInitd161764f079f9ff667067356370d4a44::$classMap;
+            $loader->prefixLengthsPsr4 = ComposerStaticInitWPf2bAddonBlocklist::$prefixLengthsPsr4;
+            $loader->prefixDirsPsr4 = ComposerStaticInitWPf2bAddonBlocklist::$prefixDirsPsr4;
+            $loader->classMap = ComposerStaticInitWPf2bAddonBlocklist::$classMap;
 
         }, null, ClassLoader::class);
     }

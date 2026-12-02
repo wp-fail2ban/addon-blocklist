@@ -1,11 +1,11 @@
 === WP fail2ban Blocklist ===
 Contributors: invisnet
-Author URI: https://invis.net/?utm_source=wordpress.org&utm_medium=readme&utm_campaign=wp-fail2ban-addon-blocklist-3.0.0
-Plugin URI: https://addons.wp-fail2ban.com/blocklist/?utm_source=wordpress.org&utm_medium=readme&utm_campaign=wp-fail2ban-addon-blocklist-3.0.0
+Author URI: https://invis.net/?utm_source=wordpress.org&utm_medium=readme&utm_campaign=wp-fail2ban-addon-blocklist-3.0.1
+Plugin URI: https://addons.wp-fail2ban.com/blocklist/?utm_source=wordpress.org&utm_medium=readme&utm_campaign=wp-fail2ban-addon-blocklist-3.0.1
 Tags: fail2ban, security, blocklist
 Requires at least: 6.2
 Tested up to: 7.1
-Stable tag: 3.0.0
+Stable tag: 3.0.1
 Requires PHP: 7.4
 License: GPLv3 or later
 License URI: https://www.gnu.org/licenses/gpl-3.0.html
@@ -42,7 +42,7 @@ During that exchange, the service collects selected security observations from y
 
 The network uses observations from participating WP fail2ban sites, not third-party threat feeds. It cannot warn about an attack source that nobody in the network has encountered yet; your normal WP fail2ban protection remains important.
 
-[More about how Blocklist works](https://wp-fail2ban.com/features/miscellaneous/blocklist/how-it-works/?utm_source=wordpress.org&utm_medium=readme&utm_campaign=wp-fail2ban-addon-blocklist-3.0.0).
+[More about how Blocklist works](https://wp-fail2ban.com/features/miscellaneous/blocklist/how-it-works/?utm_source=wordpress.org&utm_medium=readme&utm_campaign=wp-fail2ban-addon-blocklist-3.0.1).
 
 = Free and Premium =
 
@@ -52,7 +52,7 @@ Free installations contribute observations to the network and receive a reduced 
 
 Both use the same collaborative network and the same underlying `fail2ban` and firewall protection.
 
-[Compare Free and Premium](https://wp-fail2ban.com/pricing/?utm_source=wordpress.org&utm_medium=readme&utm_campaign=wp-fail2ban-addon-blocklist-3.0.0).
+[Compare Free and Premium](https://wp-fail2ban.com/pricing/?utm_source=wordpress.org&utm_medium=readme&utm_campaign=wp-fail2ban-addon-blocklist-3.0.1).
 
 = Built to work with your firewall =
 
@@ -80,7 +80,7 @@ Don't be surprised if you receive few or no IP addresses initially. That's norma
 
 Once the first connection has been established, you can hide the Blocklist Status widget and use the full Blocklist dashboard widget instead.
 
-For more detailed configuration, including dedicated `fail2ban` jails, see the [Blocklist documentation](https://docs.wp-fail2ban.com/projects/wp-fail2ban-blocklist/en/3.0/configuration.html?utm_source=wordpress.org&utm_medium=readme&utm_campaign=wp-fail2ban-addon-blocklist-3.0.0).
+For more detailed configuration, including dedicated `fail2ban` jails, see the [Blocklist documentation](https://docs.wp-fail2ban.com/projects/wp-fail2ban-blocklist/en/3.0/configuration.html?utm_source=wordpress.org&utm_medium=readme&utm_campaign=wp-fail2ban-addon-blocklist-3.0.1).
 
 == Frequently Asked Questions ==
 
@@ -132,7 +132,7 @@ Your firewall logs may provide additional information, but the number of Blockli
 
 == Changelog ==
 
-= 3.0.0 =
+= 3.0.1 =
 * **Status** dashboard widget: plain-language Blocklist reachability and last contact.
 * Quick-start Status card for Blocklist. (Requires WP fail2ban 6.3 or later).
 * Settings tab under WP fail2ban Settings. (Requires WP fail2ban 6.0 or later).
@@ -197,7 +197,7 @@ Your firewall logs may provide additional information, but the number of Blockli
 
 == Upgrade Notice ==
 
-= 3.0.0 =
+= 3.0.1 =
 This is a major feature release. If you are using a custom jail and the Inline Host option you will need to update your filters; otherwise this is a drop-in replacement.
 
 = 2.2.2 =
