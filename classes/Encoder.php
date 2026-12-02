@@ -7,7 +7,7 @@
  */
 namespace    com\wp_fail2ban\addons\Blocklist;
 
-use          org\lecklider\charles\wordpress\wp_fail2ban\IP_Range_List;
+use          org\lecklider\charles\wordpress\wp_fail2ban\IpRangeList;
 
 abstract class Encoder extends Coder
 {
@@ -71,7 +71,7 @@ abstract class Encoder extends Coder
         }
 
         if (null === $irl) {
-            $irl = new IP_Range_List(array_merge(self::IPV4_RANGES, self::IPV6_RANGES));
+            $irl = new IpRangeList(array_merge(self::IPV4_RANGES, self::IPV6_RANGES));
         }
 
         if ($irl->containsBinaryIP($inet)) {

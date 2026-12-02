@@ -100,7 +100,7 @@ function dashboard_widget_queued(array $opt): string
         $addrField = (class_exists(WP_FAIL2BAN_NS.'\IP'))
             ? 'ipv6'
             : 'addr';
-        $events = join(',', RestGetPremium::$events);
+        $events = join(',', RestRoute::$events);
 
         // IPv6 is always 16 bytes, but for whatever reason IPv4 varies.
         // Oh how I wish WordPress used a real database....

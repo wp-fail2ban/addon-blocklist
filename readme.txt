@@ -1,11 +1,11 @@
 === WP fail2ban Blocklist ===
 Contributors: invisnet
-Author URI: https://invis.net/
-Plugin URI: https://addons.wp-fail2ban.com/blocklist/
+Author URI: https://invis.net/?utm_source=wordpress.org&utm_medium=readme&utm_campaign=wp-fail2ban-addon-blocklist-2.1.1
+Plugin URI: https://addons.wp-fail2ban.com/blocklist/?utm_source=wordpress.org&utm_medium=readme&utm_campaign=wp-fail2ban-addon-blocklist-2.1.1
 Tags: fail2ban, security, blocklist
 Requires at least: 4.9
-Tested up to: 6.0
-Stable tag: 2.1.0
+Tested up to: 6.1
+Stable tag: 2.1.1
 Requires PHP: 7.4
 License: GPLv3 or later
 License URI: https://www.gnu.org/licenses/gpl-3.0.html
@@ -47,15 +47,19 @@ Therefore, unlike the core *WP fail2ban* plugin, you *must* opt into Freemius fo
 1. Activate the plugin through the 'Plugins' menu in WordPress.
 1. Opt into Freemius; the Blocklist will not work without without this.
 1. The Blocklist Network Service (BNS) uses the WordPress REST API to communicate. If there is another security plugin installed be sure it allows access to the blocklist endpoint: `/wp-json/wp-fail2ban/v1/blocklist`
-1. **Important:** ensure you set `maxretry = 1` in your `wordpress-hard` or `wpf2b-blocklist-hard` jail; the add-on will not work otherwise.
+1. **Important:** ensure you set `maxretry = 1` in your `wordpress‑hard` or `wpf2b‑blocklist‑hard` jail; the add-on will not work otherwise.
 
-Details of the configuration steps can be found [here](https://docs.wp-fail2ban.com/projects/wp-fail2ban-blocklist/).
+Details of the configuration steps can be found [here](https://docs.wp-fail2ban.com/projects/wp-fail2ban-blocklist/?utm_source=wordpress.org&utm_medium=readme&utm_campaign=wp-fail2ban-addon-blocklist-2.1.1).
 
 == Screenshots ==
 
 1. Dashboard widget
 
 == Changelog ==
+
+= 2.1.1 =
+* Fix harmless warning with PHP 8.1.
+* Compatibility changes for upcoming `WPf2b` release.
 
 = 2.1.0 =
 * Add Site Health checks.
@@ -84,39 +88,42 @@ Details of the configuration steps can be found [here](https://docs.wp-fail2ban.
 * Fix bug handling too many events.
 
 = 1.0.2 =
-* Minor bugfix.
+* Minor bug-fix.
 
 = 1.0.1 =
-* Minor bugfix.
+* Minor bug-fix.
 
 = 1.0.0 =
 * First WordPress directory release.
 
 == Upgrade Notice ==
 
+= 2.1.1 =
+This is a bug-fix release. You do not need to update your filters from 2.0.0.
+
 = 2.1.0 =
 This is a minor feature release. You do not need to update your filters from 2.0.0.
 
 = 2.0.1 =
-This is a bugfix release. You do not need to update your filters from 2.0.0.
+This is a bug-fix release. You do not need to update your filters from 2.0.0.
 
 = 2.0.0 =
 This is a feature release. Please update your filters from 1.0.0. Please note that the filter files have been renamed.
 
 = 1.1.2 =
-This is a bugfix release. You do not need to update your filters from 1.0.0.
+This is a bug-fix release. You do not need to update your filters from 1.0.0.
 
 = 1.1.1 =
-This is a bugfix release. You do not need to update your filters from 1.0.0.
+This is a bug-fix release. You do not need to update your filters from 1.0.0.
 
 = 1.1.0 =
 This is a feature release. You do not need to update your filters from 1.0.0.
 
 = 1.0.2 =
-This is a bugfix release. You do not need to update your filters from 1.0.0.
+This is a bug-fix release. You do not need to update your filters from 1.0.0.
 
 = 1.0.1 =
-This is a bugfix release. You do not need to update your filters from 1.0.0.
+This is a bug-fix release. You do not need to update your filters from 1.0.0.
 
 = 1.0.0 =
 Requires *WP fail2ban* **4.4.0** or later.

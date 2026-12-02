@@ -49,8 +49,8 @@ if ( !function_exists( __NAMESPACE__ . '\\wpf2b_addon_blocklist_fs' ) ) {
                 'is_premium'       => false,
                 'has_paid_plans'   => true,
                 'trial'            => array(
-                'days'               => 30,
-                'is_require_payment' => true,
+                'days'               => 14,
+                'is_require_payment' => false,
             ),
                 'parent'           => array(
                 'id'         => '3072',

@@ -10,7 +10,7 @@ namespace    com\wp_fail2ban\addons\Blocklist;
 use function org\lecklider\charles\wordpress\wp_fail2ban\ip_in_range;
 
 use          org\lecklider\charles\wordpress\wp_fail2ban\Config;
-use          org\lecklider\charles\wordpress\wp_fail2ban\IP_Range_List;
+use          org\lecklider\charles\wordpress\wp_fail2ban\IpRangeList;
 
 class Decoder extends Coder
 {
@@ -73,7 +73,7 @@ class Decoder extends Coder
                 $ignore = explode(',', $ignore);
             }
             $ignIPs = array_merge(self::IPV6_RANGES, $ignore);
-            $irl = new IP_Range_List($ignIPs);
+            $irl = new IpRangeList($ignIPs);
 
             foreach ($netIPs as $netIP) {
                 if (!$irl->containsBinaryIP($netIP)) {

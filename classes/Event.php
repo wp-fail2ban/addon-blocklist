@@ -8,7 +8,7 @@
 namespace    com\wp_fail2ban\addons\Blocklist;
 
 use          org\lecklider\charles\wordpress\wp_fail2ban\IP;
-use          org\lecklider\charles\wordpress\wp_fail2ban\IP_Range_List;
+use          org\lecklider\charles\wordpress\wp_fail2ban\IpRangeList;
 
 use function org\lecklider\charles\wordpress\wp_fail2ban\remote_addr as remote_addr_legacy;
 use function org\lecklider\charles\wordpress\wp_fail2ban\core\remote_addr;
