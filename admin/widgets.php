@@ -85,6 +85,7 @@ HTML;
 /**
  * Helper: queued stats
  *
+ * @since  2.1.0    Work properly with IPv4/IPv6 length
  * @since  2.0.0
  *
  * @param  array    $opt
@@ -99,14 +100,26 @@ function dashboard_widget_queued(array $opt): string
         $addrField = (class_exists(WP_FAIL2BAN_NS.'\IP'))
             ? 'ipv6'
             : 'addr';
+        $events = join(',', RestGetPremium::$events);
+
+        // IPv6 is always 16 bytes, but for whatever reason IPv4 varies.
+        // Oh how I wish WordPress used a real database....
         $sql = <<< SQL
 SELECT COUNT({$addrField})
   FROM {$wpdb->base_prefix}fail2ban_log
- WHERE %d = LENGTH({$addrField})
+ WHERE 16 > LENGTH({$addrField})
+   AND event IN ($events)
    AND ID > %d;
 SQL;
-        $inet4 = $wpdb->get_var(sprintf($sql, 4, $opt['last']['GET']['id'] ?? PHP_INT_MAX));
-        $inet6 = $wpdb->get_var(sprintf($sql, 16, $opt['last']['GET']['id'] ?? PHP_INT_MAX));
+        $inet4 = $wpdb->get_var(sprintf($sql, $opt['last']['GET']['id'] ?? PHP_INT_MAX));
+        $sql = <<< SQL
+SELECT COUNT({$addrField})
+  FROM {$wpdb->base_prefix}fail2ban_log
+ WHERE 16 = LENGTH({$addrField})
+   AND event IN ($events)
+   AND ID > %d;
+SQL;
+        $inet6 = $wpdb->get_var(sprintf($sql, $opt['last']['GET']['id'] ?? PHP_INT_MAX));
     } else {
         $inet4 = strlen(get_site_option(WP_FAIL2BAN_ADDON_BLOCKLIST_EVENTS_IP4, '')) / 16;
         $inet6 = strlen(get_site_option(WP_FAIL2BAN_ADDON_BLOCKLIST_EVENTS_IP6, '')) / 24;

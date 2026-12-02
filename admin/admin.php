@@ -10,6 +10,7 @@ namespace    com\wp_fail2ban\addons\Blocklist;
 use          org\lecklider\charles\wordpress\wp_fail2ban\TabBase;
 use          org\lecklider\charles\wordpress\wp_fail2ban\premium\WPf2b;
 
+use function com\wp_fail2ban\addons\Blocklist\Freemius\wpf2b_addon_blocklist_fs;
 use function org\lecklider\charles\wordpress\wp_fail2ban\add_wpf2b_addon_page;
 use function org\lecklider\charles\wordpress\wp_fail2ban\wf_fs;
 
@@ -76,10 +77,44 @@ function get_extra_spash_info(): string
         $sk = '';
         try {
             RestRoute::get_secret_keys();
-            $html .= '<span class="ok">Secret Key OK.</span>';
+            $html .= sprintf(
+                '<span class="ok">%s</span>',
+                __('Secret Key OK.', WP_FAIL2BAN_ADDON_BLOCKLIST_I18N)
+            );
 
         } catch (\RuntimeException $e) {
-            $html .= '<span class="error"><b>Cannot get Secret Key</b></span> &mdash; contact&nbsp;support.';
+            if (null === ($fs = wpf2b_addon_blocklist_fs())) {
+                // how did we get here?!
+
+            } elseif ($fs->can_use_premium_code()) {
+                // email support
+                $html .= sprintf(
+                    '<span class="error"><b>%s</b></span>',
+                    __('No Secret Key.', WP_FAIL2BAN_ADDON_BLOCKLIST_I18N)
+                );
+                $html .= '&nbsp;';
+                $html .= sprintf(
+                    '<a href="%s&summary=%s">%s</a>.',
+                    $fs->contact_url('technical_support', 'Error message in Summary box.'),
+                    urlencode('No Secret Key found'),
+                    __('Contact Support', WP_FAIL2BAN_ADDON_BLOCKLIST_I18N)
+                );
+
+            } elseif ($fs->is_registered() && $fs->is_tracking_allowed()) {
+                // forum support
+                $html .= sprintf(
+                    '<span class="error"><b>%s</b></span>',
+                    __('No Secret Key.', WP_FAIL2BAN_ADDON_BLOCKLIST_I18N)
+                );
+                $html .= '&nbsp;';
+                $html .= sprintf(
+                    '<a href="https://forums.invis.net/c/wp-fail2ban-blocklist/support/37" target="_blank">%s</a> <span class="dashicons dashicons-external"></span>',
+                    __('Contact Support', WP_FAIL2BAN_ADDON_BLOCKLIST_I18N)
+                );
+
+            } else {
+                $html .= __('Must opt in.', WP_FAIL2BAN_ADDON_BLOCKLIST_I18N);
+            }
         }
     } else {
         $html .= 'Active.';

@@ -160,6 +160,10 @@ function wpf2b_addon_blocklist_fs_init() : void
             if ( is_admin() ) {
                 require_once __DIR__ . '/admin/admin.php';
             }
+            /**
+             * @since 2.1.0 Add our tests to Site Health
+             */
+            add_filter( 'site_status_tests', WP_FAIL2BAN_ADDON_BLOCKLIST_NS . '\\SiteHealth::get_tests' );
             // phpcs:disable Generic.Functions.FunctionCallArgumentSpacing
             
             if ( is_multisite() && !is_main_site() ) {

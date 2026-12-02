@@ -21,7 +21,7 @@ trait RestGetPremium
     /**
      * @var int[] Interesting events
      */
-    protected static $events = [
+    public static $events = [
         WPF2B_EVENT_AUTH_FAIL,
         WPF2B_EVENT_AUTH_BLOCK_USER_ENUM,
         WPF2B_EVENT_AUTH_BLOCK_USERNAME_LOGIN,

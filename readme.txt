@@ -5,7 +5,7 @@ Plugin URI: https://addons.wp-fail2ban.com/blocklist/
 Tags: fail2ban, security, blocklist
 Requires at least: 4.9
 Tested up to: 6.0
-Stable tag: 2.0.1
+Stable tag: 2.1.0
 Requires PHP: 7.4
 License: GPLv3 or later
 License URI: https://www.gnu.org/licenses/gpl-3.0.html
@@ -45,11 +45,11 @@ Therefore, unlike the core *WP fail2ban* plugin, you *must* opt into Freemius fo
 1. Ensure [*WP fail2ban*](https://wordpress.org/plugins/wp-fail2ban/) is installed. **N.B.** Requires version **4.4.0** or later.
 1. Install via the Plugin Directory, or upload to your plugins directory.
 1. Activate the plugin through the 'Plugins' menu in WordPress.
-1. Opt into Freemius; the blocklist will not work without without this.
+1. Opt into Freemius; the Blocklist will not work without without this.
 1. The Blocklist Network Service (BNS) uses the WordPress REST API to communicate. If there is another security plugin installed be sure it allows access to the blocklist endpoint: `/wp-json/wp-fail2ban/v1/blocklist`
-1. **Important:** ensure you set `maxretry = 1` in your `wordpress-hard` or `wordpress-blocklist-hard` filter; the add-on will not work otherwise.
+1. **Important:** ensure you set `maxretry = 1` in your `wordpress-hard` or `wpf2b-blocklist-hard` jail; the add-on will not work otherwise.
 
-Details of the configuration steps can be found [here](https://life-with.wp-fail2ban.com/add-ons/blocklist/configuration/).
+Details of the configuration steps can be found [here](https://docs.wp-fail2ban.com/projects/wp-fail2ban-blocklist/).
 
 == Screenshots ==
 
@@ -57,13 +57,17 @@ Details of the configuration steps can be found [here](https://life-with.wp-fail
 
 == Changelog ==
 
+= 2.1.0 =
+* Add Site Health checks.
+* Fix REST authentication issue (CORS headers) with some web servers.
+
 = 2.0.1 =
 * Fix harmless warning in dashboard widget; appears only before first polling.
 * Fix REST authentication when both free and premium installed.
 * Fix help links.
 
 = 2.0.0 =
-* **IPv6 support.**
+* **IPv6 support.** (Requires WP fail2ban 5.0 or later).
 * Change filter filenames to start with `wpf2b-` instead of `wordpress-`.
 * Add queue info to admin dashboard widget.
 
@@ -89,6 +93,9 @@ Details of the configuration steps can be found [here](https://life-with.wp-fail
 * First WordPress directory release.
 
 == Upgrade Notice ==
+
+= 2.1.0 =
+This is a minor feature release. You do not need to update your filters from 2.0.0.
 
 = 2.0.1 =
 This is a bugfix release. You do not need to update your filters from 2.0.0.

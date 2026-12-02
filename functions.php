@@ -24,6 +24,7 @@ require_once __DIR__.'/classes/RestGetPremium.php';
 require_once __DIR__.'/classes/RestPermission.php';
 require_once __DIR__.'/classes/RestPost.php';
 require_once __DIR__.'/classes/RestRoute.php';
+require_once __DIR__.'/classes/SiteHealth.php';
 require_once __DIR__.'/feature/comments.php';
 require_once __DIR__.'/feature/spam.php';
 require_once __DIR__.'/feature/user.php';

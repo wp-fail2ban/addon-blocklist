@@ -9,6 +9,8 @@ namespace    com\wp_fail2ban\addons\Blocklist;
 
 use          org\lecklider\charles\wordpress\wp_fail2ban\Syslog;
 
+use function org\lecklider\charles\wordpress\wp_fail2ban\array_value;
+
 defined('ABSPATH') or exit;
 
 /**
@@ -25,6 +27,38 @@ trait RestPermission
      * @since 2.0.0
      */
     public static $last_error_message = null;
+
+    /**
+     * Get the nonce
+     *
+     * Should be in the Date header, but also check query string because LiteSpeed doesn't pass the Date header.
+     *
+     * Could have used X-WP-Nonce but a) this is already stupid, and b) can't trust it wouldn't be fiddled with by something else
+     *
+     * @since  2.1.0
+     *
+     * @return int|null
+     */
+    protected static function get_nonce(\WP_REST_Request $request): ?int
+    {
+        $nonce = null;
+
+        if (null === ($date = $request->get_header('date'))) {
+            // LiteSpeed or nginx?
+            if (null === ($nonce = array_value('nonce', $_GET))) {
+                self::$last_error_message = '[C] No Date header, no nonce';
+
+            } else {
+                $nonce = intval($nonce);
+            }
+
+        } elseif (false === ($nonce = strtotime($date))) {
+            self::$last_error_message = "[D] Invalid Date header: $date";
+            $nonce = null;
+        }
+
+        return $nonce;
+    }
 
     /**
      * Endpoint permission callback
@@ -44,11 +78,8 @@ trait RestPermission
         } elseif (null === ($digest = self::extract_digest($authentication))) {
             self::$last_error_message = '[B] Invalid Authentication header';
 
-        } elseif (null === ($date = $request->get_header('date'))) {
-            self::$last_error_message = '[C] No Date header';
-
-        } elseif (false === ($nonce = strtotime($date))) {
-            self::$last_error_message = "[D] Invalid Date header: $date";
+        } elseif (null === ($nonce = self::get_nonce($request))) {
+            // last_error_message already set
 
         } elseif ($nonce > $_SERVER['REQUEST_TIME']+300) {
             self::$last_error_message = "[E] Date must be within 5 minutes of current server time; too new ($nonce)";
