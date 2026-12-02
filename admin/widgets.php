@@ -12,6 +12,7 @@ defined('ABSPATH') or exit;
 /**
  * Helper: Get row data.
  *
+ * @since  1.1.2    Improve i18n
  * @since  1.0.0
  *
  * @param  array    $last
@@ -24,7 +25,7 @@ function get_list_item_data(array $last, array $total): array
     return [
         'last' => [
             'dt'    => (is_null($last['time']))
-                            ? '<em>(Never)</em>'
+                            ? '<em>('.__('Never', WP_FAIL2BAN_ADDON_BLOCKLIST_I18N).')</em>'
                             : date('Y-m-d H:i:s', $last['time']),
             'entries'   => intval($last['entries'] ?? 0)
         ],
@@ -38,32 +39,38 @@ function get_list_item_data(array $last, array $total): array
 /**
  * Helper: List item
  *
+ * @since  1.1.2    Add hints; improve i18n
  * @since  1.0.0
  *
  * @param  string   $direction
- * @param  string   $what
+ * @param  string   $singular
+ * @param  string   $plural
  * @param  array    $last
  * @param  array    $total
  *
  * @return string
  */
-function get_list_item(string $direction, string $what, array $last, array $total, int $pending = null): string
+function get_list_item(string $direction, string $singular, string $plural, array $last, array $total, int $pending = null): string
 {
     $args = get_list_item_data($last, $total);
-    $what .= (1 != $args['last']['entries']) ? 's' : '';
+    $what = _n($singular, $plural, $args['last']['entries'], WP_FAIL2BAN_ADDON_BLOCKLIST_I18N);
     if (!is_null($pending)) {
-        $pending = ', <span class="queued">'.$pending.'</span> queued';
+        $pending = ', <span class="queued">'.$pending.'</span> '.__('queued', WP_FAIL2BAN_ADDON_BLOCKLIST_I18N);
     }
+    $total              = __('total', WP_FAIL2BAN_ADDON_BLOCKLIST_I18N);
+    $last_polled        = __('At last polling', WP_FAIL2BAN_ADDON_BLOCKLIST_I18N);
+    $last_polled_time   = __('Last polled', WP_FAIL2BAN_ADDON_BLOCKLIST_I18N);
+    $lifetime_total     = __('Lifetime total', WP_FAIL2BAN_ADDON_BLOCKLIST_I18N);
 
     return <<< HTML
     <li class="${direction}load wp-clearfix">
       <div class="info">
         <div class="dashicons"><span class="dashicons-${direction}load"></span></div>
-        <div><span class="last"><span class="num last-entries">{$args['last']['entries']}</span> $what</span><br><span class="total"><span class="num total-entries">{$args['total']['entries']}</span> total${pending}</span></div>
+        <div><span class="last" title="${last_polled}"><span class="num last-entries">{$args['last']['entries']}</span> $what</span><br><span class="total"><span title="${lifetime_total}"><span class="num total-entries">{$args['total']['entries']}</span> ${total}</span>${pending}</span></div>
       </div>
       <div class="date-time">
-        <span class="dt last-dt">{$args['last']['dt']}</span><br>
-        <span class="total"><span class="num total-requests">{$args['total']['requests']}</span> total</span>
+        <span class="dt last-dt" title="${last_polled_time}">{$args['last']['dt']}</span><br>
+        <span class="total" title="${lifetime_total}"><span class="num total-requests">{$args['total']['requests']}</span> ${total}</span>
       </div>
     </li>
 
@@ -85,12 +92,12 @@ function dashboard_widget_summary(): void
         $evt = get_site_option(WP_FAIL2BAN_ADDON_BLOCKLIST_EVENTS_IP4, '');
 
         $html  = "<ul>\n";
-        $html .= get_list_item('up', 'event', $opt['last']['GET'] ?? [], $opt['total']['GET'] ?? [], strlen($evt)/16);
-        $html .= get_list_item('down', 'IP', $opt['last']['POST'] ?? [], $opt['total']['POST'] ?? []);
+        $html .= get_list_item('up', 'event', 'events', $opt['last']['GET'] ?? [], $opt['total']['GET'] ?? [], strlen($evt)/16);
+        $html .= get_list_item('down', 'IP', 'IPs', $opt['last']['POST'] ?? [], $opt['total']['POST'] ?? []);
         $html .= "</ul>\n";
 
     } else {
-        $html  = "<p class=\"error\">Must opt in to Freemius.</p>\n";
+        $html  = '<p class="error">'.__('Must opt in to Freemius.', WP_FAIL2BAN_ADDON_BLOCKLIST_I18N)."</p>\n";
     }
 
     echo $html;

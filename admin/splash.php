@@ -53,7 +53,13 @@ function splash(): void
       </div>
       <div id="postbox-container-1" class="postbox-container">
         <div class="meta-box-sortables">
-        <?php logo_box($logo_box); ?>
+          <?php logo_box($logo_box); ?>
+          <div class="postbox status">
+            <div class="inside">
+              <h3>Status</h3>
+              <?=get_extra_spash_info()?>
+            </div>
+          </div>
         </div>
       </div>
     </div>

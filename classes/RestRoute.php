@@ -540,6 +540,9 @@ abstract class RestRoute
                 self::$last_error_message = $e->getMessage(); // H
             }
         }
+        if (defined('WP_DEBUG') && WP_DEBUG) {
+            error_log(self::$last_error_message);
+        }
 
         return false;
     }
@@ -547,6 +550,7 @@ abstract class RestRoute
     /**
      * Get the Freemius secret key
      *
+     * @since  1.1.2    Check known slugs first; make public
      * @since  1.1.1    Handle differing slugs
      * @since  1.0.0
      *
@@ -554,12 +558,21 @@ abstract class RestRoute
      *
      * @return string
      */
-    protected static function get_secret_key(): string
+    public static function get_secret_key(): string
     {
-        $slug  = plugin_basename(WP_FAIL2BAN_ADDON_BLOCKLIST_DIR);
         $opt   = \FS_Options::instance(WP_FS__ACCOUNTS_OPTION_NAME);
         $sites = $opt->get_option('sites');
-        $site  = $sites[$slug] ?? null;
+
+        if (isset($sites['wpf2b-addon-blocklist'])) { // Free slug?
+            $site = $sites['wpf2b-addon-blocklist'];
+
+        } elseif (isset($sites['wp-fail2ban-addon-blocklist'])) { // Premium slug?
+            $site = $sites['wp-fail2ban-addon-blocklist'];
+
+        } else { // Last chance - whatever we're called now
+            $slug  = plugin_basename(WP_FAIL2BAN_ADDON_BLOCKLIST_DIR);
+            $site  = $sites[$slug] ?? null;
+        }
 
         if (is_object($site)) {
             return $site->secret_key;

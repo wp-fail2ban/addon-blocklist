@@ -63,6 +63,33 @@ HTML;
 }
 
 /**
+ * Standard helper
+ *
+ * @since  1.1.2
+ *
+ * @return string
+ */
+function get_extra_spash_info(): string
+{
+    $html = '<p>';
+    if (current_user_can('manage_options')) {
+        $sk = '';
+        try {
+            RestRoute::get_secret_key();
+            $html .= '<span class="ok">Secret Key OK.</span>';
+
+        } catch (\RuntimeException $e) {
+            $html .= '<span class="error"><b>Cannot get Secret Key</b></span> &mdash; contact&nbsp;support.';
+        }
+    } else {
+        $html .= 'Active.';
+    }
+    $html .= '</p>';
+
+    return $html;
+}
+
+/**
  * Submenu callback
  *
  * @since   1.0.0

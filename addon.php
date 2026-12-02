@@ -4,7 +4,7 @@
  * Plugin URI: https://addons.wp-fail2ban.com/blocklist/
  * Description: A collaborative preemptive blocklist.
  * Text Domain: wpf2b-addon-blocklist
- * Version: 1.1.1
+ * Version: 1.1.2
  * Author: Charles Lecklider
  * Author URI: https://invis.net/
  * License: GPLv3
