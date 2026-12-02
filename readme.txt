@@ -5,7 +5,7 @@ Plugin URI: https://addons.wp-fail2ban.com/blocklist/
 Tags: fail2ban, security, blocklist
 Requires at least: 4.9
 Tested up to: 5.9
-Stable tag: 1.1.0
+Stable tag: 1.1.1
 Requires PHP: 7.4
 License: GPLv3 or later
 License URI: https://www.gnu.org/licenses/gpl-3.0.html
@@ -50,7 +50,14 @@ Therefore, unlike the core *WP fail2ban* plugin, you *must* opt into Freemius fo
 
 Details of the configuration steps can be found [here](https://life-with.wp-fail2ban.com/add-ons/blocklist/configuration/).
 
+== Screenshots ==
+
+1. Dashboard widget
+
 == Changelog ==
+
+= 1.1.1 =
+* Fix bug with secret key lookup.
 
 = 1.1.0 =
 * Add event queue info to dashboard widget.
@@ -67,6 +74,9 @@ Details of the configuration steps can be found [here](https://life-with.wp-fail
 * First WordPress directory release.
 
 == Upgrade Notice ==
+
+= 1.1.1 =
+This is a bugfix release. You do not need to update your filters from 1.0.0.
 
 = 1.1.0 =
 This is a feature release. You do not need to update your filters from 1.0.0.

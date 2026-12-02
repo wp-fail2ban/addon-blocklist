@@ -526,14 +526,18 @@ abstract class RestRoute
             self::$last_error_message = "[F] date must be within 5 minutes of current server time; too old ($nonce)";
 
         } else {
-            switch ($request->get_method()) {
-                case 'GET':
-                    return self::check_read_hmac($digest, $nonce); // @codeCoverageIgnore
-                case 'POST':
-                    return self::check_write_hmac($digest, $nonce); // @codeCoverageIgnore
-                default:
-                    self::$last_error_message = '[G] some other request method we don\'t handle';
-                    break;
+            try {
+                switch ($request->get_method()) {
+                    case 'GET':
+                        return self::check_read_hmac($digest, $nonce); // @codeCoverageIgnore
+                    case 'POST':
+                        return self::check_write_hmac($digest, $nonce); // @codeCoverageIgnore
+                    default:
+                        self::$last_error_message = '[G] some other request method we don\'t handle';
+                        break;
+                }
+            } catch (\Exception $e) {
+                self::$last_error_message = $e->getMessage(); // H
             }
         }
 
@@ -543,20 +547,26 @@ abstract class RestRoute
     /**
      * Get the Freemius secret key
      *
+     * @since  1.1.1    Handle differing slugs
      * @since  1.0.0
      *
-     * @return string|null
+     * @throws \RuntimeException
      *
-     * @codeCoverageIgnore
+     * @return string
      */
-    protected static function get_secret_key(): ?string
+    protected static function get_secret_key(): string
     {
-        $opt = \FS_Options::instance(WP_FS__ACCOUNTS_OPTION_NAME);
+        $slug  = plugin_basename(WP_FAIL2BAN_ADDON_BLOCKLIST_DIR);
+        $opt   = \FS_Options::instance(WP_FS__ACCOUNTS_OPTION_NAME);
         $sites = $opt->get_option('sites');
-        return (isset($sites['wp-fail2ban-addon-blocklist']) &&
-                is_object($sites['wp-fail2ban-addon-blocklist']))
-            ? $sites['wp-fail2ban-addon-blocklist']->secret_key
-            : null;
+        $site  = $sites[$slug] ?? null;
+
+        if (is_object($site)) {
+            return $site->secret_key;
+
+        } else {
+            throw new \RuntimeException('Cannot find secret key');
+        }
     }
 
     /**
