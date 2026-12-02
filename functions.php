@@ -15,7 +15,14 @@ use function org\lecklider\charles\wordpress\wp_fail2ban\wf_fs;
 defined('ABSPATH') or exit;
 
 require_once __DIR__.'/core.php';
+require_once __DIR__.'/classes/Coder.php';
+require_once __DIR__.'/classes/Decoder.php';
+require_once __DIR__.'/classes/Encoder.php';
 require_once __DIR__.'/classes/Event.php';
+require_once __DIR__.'/classes/RestGetFree.php';
+require_once __DIR__.'/classes/RestGetPremium.php';
+require_once __DIR__.'/classes/RestPermission.php';
+require_once __DIR__.'/classes/RestPost.php';
 require_once __DIR__.'/classes/RestRoute.php';
 require_once __DIR__.'/feature/comments.php';
 require_once __DIR__.'/feature/spam.php';
@@ -39,6 +46,7 @@ if (!defined('PHPUNIT_COMPOSER_INSTALL')) {
         ], 'Blocklist', WP_FAIL2BAN_ADDON_BLOCKLIST_FILE);
 
         add_site_option(WP_FAIL2BAN_ADDON_BLOCKLIST_EVENTS_IP4, '');
+        add_site_option(WP_FAIL2BAN_ADDON_BLOCKLIST_EVENTS_IP6, '');
         add_site_option(WP_FAIL2BAN_ADDON_BLOCKLIST_STATS, WP_FAIL2BAN_ADDON_BLOCKLIST_STATS_DEFAULT);
     });
 }

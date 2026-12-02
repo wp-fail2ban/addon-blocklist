@@ -88,8 +88,9 @@ class TabSettingsFree extends TabLoggingBase
     {
         $this->add_help_tab('ips', [
             $this->help_entry('ignore-ips', [
-                __('A list of IPv4 addresses in full CIDR notation.', WP_FAIL2BAN_ADDON_BLOCKLIST_I18N),
-                __('<strong>NB:</strong> IPv6 is not yet supported. Abbreviated CIDR like <code>127/8</code> is not supported.', WP_FAIL2BAN_ADDON_BLOCKLIST_I18N)
+                __('A list of full IPv4 addresses in CIDR notation (/32 is assumed if missing), and/or IPv6 addresses (/128 is assumed if missing).', WP_FAIL2BAN_ADDON_BLOCKLIST_I18N),
+                __('Lines starting with "#" are comments.', WP_FAIL2BAN_ADDON_BLOCKLIST_I18N),
+                __('<strong>NB:</strong> Abbreviated CIDR like <code>127/8</code> is not supported.', WP_FAIL2BAN_ADDON_BLOCKLIST_I18N)
             ])
         ]);
         $this->add_help_tab('advanced', [
@@ -201,7 +202,7 @@ class TabSettingsFree extends TabLoggingBase
     {
         switch ($define) {
             case 'WP_FAIL2BAN_ADDON_BLOCKLIST_IGNORE_IPS':
-                return __('A list of IPv4 addresses in CIDR notation.', WP_FAIL2BAN_ADDON_BLOCKLIST_I18N);
+                return __('A list of IP addresses in CIDR notation.', WP_FAIL2BAN_ADDON_BLOCKLIST_I18N);
             case 'WP_FAIL2BAN_ADDON_BLOCKLIST_CUSTOM_JAIL':
                 return __('Use a custom <tt>fail2ban</tt> jail.', WP_FAIL2BAN_ADDON_BLOCKLIST_I18N);
             default:
