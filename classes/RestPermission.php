@@ -110,6 +110,7 @@ trait RestPermission
     /**
      * Get the Freemius secret key
      *
+     * @since  2.2.0    Add WP_FAIL2BAN_ADDON_BLOCKLIST_DEBUG_TRY_ALL_KEYS
      * @since  2.0.1    Return array of keys; rename
      * @since  1.1.2    Check known slugs first; make public
      * @since  1.1.1    Handle differing slugs
@@ -125,20 +126,27 @@ trait RestPermission
         $opt   = \FS_Options::instance(WP_FS__ACCOUNTS_OPTION_NAME);
         $sites = $opt->get_option('sites');
 
-        if (isset($sites['wpf2b-addon-blocklist'])) { // Free slug?
-            $keys[] = $sites['wpf2b-addon-blocklist']->secret_key;
-        }
+        if (defined('WP_FAIL2BAN_ADDON_BLOCKLIST_DEBUG_TRY_ALL_KEYS') && true === WP_FAIL2BAN_ADDON_BLOCKLIST_DEBUG_TRY_ALL_KEYS) {
+            foreach ($sites as $key => $site) {
+                $keys[$key] = $site->secret_key;
+            }
 
-        if (isset($sites['wp-fail2ban-addon-blocklist'])) { // Premium slug?
-            $keys[] = $sites['wp-fail2ban-addon-blocklist']->secret_key;
-        }
+        } else {
+            if (isset($sites['wpf2b-addon-blocklist'])) { // Free slug?
+                $keys['wpf2b-addon-blocklist'] = $sites['wpf2b-addon-blocklist']->secret_key;
+            }
 
-        $slug  = plugin_basename(WP_FAIL2BAN_ADDON_BLOCKLIST_DIR);
-        if ('wpf2b-addon-blocklist'       != $slug &&
-            'wp-fail2ban-addon-blocklist' != $slug)
-        { // we're called something weird
-            if (isset($sites[$slug])) {
-                $keys[] = $sites[$slug]->secret_key;
+            if (isset($sites['wp-fail2ban-addon-blocklist'])) { // Premium slug?
+                $keys['wp-fail2ban-addon-blocklist'] = $sites['wp-fail2ban-addon-blocklist']->secret_key;
+            }
+
+            $slug  = plugin_basename(WP_FAIL2BAN_ADDON_BLOCKLIST_DIR);
+            if ('wpf2b-addon-blocklist'       != $slug &&
+                'wp-fail2ban-addon-blocklist' != $slug)
+            { // we're called something weird
+                if (isset($sites[$slug])) {
+                    $keys[$slug] = $sites[$slug]->secret_key;
+                }
             }
         }
 
@@ -181,6 +189,7 @@ trait RestPermission
     }
 
     /**
+     * @since  2.2.0    Add WP_FAIL2BAN_ADDON_BLOCKLIST_DEBUG
      * @since  2.0.1    Refactor for multiple keys
      * @since  1.0.0
      *
@@ -196,11 +205,17 @@ trait RestPermission
         $sks  = self::get_secret_keys();
         $url  = self::extract_url($_SERVER['REQUEST_URI']);
 
-        foreach ($sks as $sk) {
+        foreach ($sks as $slug => $sk) {
             $hmac = self::hmac($sk, 'GET', $url, $nonce);
             if ($digest === $hmac) {
+                if (defined('WP_FAIL2BAN_ADDON_BLOCKLIST_DEBUG') && true === WP_FAIL2BAN_ADDON_BLOCKLIST_DEBUG) {
+                    Syslog::single(LOG_DEBUG, sprintf('(%s) Using secret key "%s"', WP_FAIL2BAN_ADDON_BLOCKLIST_MESSAGE_SLUG, $slug));
+                }
                 return true;
             }
+        }
+        if (defined('WP_FAIL2BAN_ADDON_BLOCKLIST_DEBUG') && true === WP_FAIL2BAN_ADDON_BLOCKLIST_DEBUG) {
+            Syslog::single(LOG_DEBUG, sprintf('(%s) No matching secret key', WP_FAIL2BAN_ADDON_BLOCKLIST_MESSAGE_SLUG));
         }
 
         return false;

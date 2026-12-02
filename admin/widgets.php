@@ -27,7 +27,7 @@ function get_list_item_data(array $last, array $total): array
     return [
         'last' => [
             'dt'    => (is_null($last['time']))
-                            ? '<em>('.__('Never', WP_FAIL2BAN_ADDON_BLOCKLIST_I18N).')</em>'
+                            ? '<em>('.__('Never', 'wpf2b-addon-blocklist').')</em>'
                             : date('Y-m-d H:i:s', $last['time']),
             'entries'   => intval($last['entries'] ?? 0)
         ],
@@ -55,14 +55,14 @@ function get_list_item_data(array $last, array $total): array
 function get_list_item(string $direction, string $singular, string $plural, array $last, array $total, $pending = null): string
 {
     $args = get_list_item_data($last, $total);
-    $what = _n($singular, $plural, $args['last']['entries'], WP_FAIL2BAN_ADDON_BLOCKLIST_I18N);
+    $what = _n($singular, $plural, $args['last']['entries'], 'wpf2b-addon-blocklist');
     if (!is_null($pending)) {
-        $pending = '; <span class="queued">'.$pending.'</span> '.__('queued', WP_FAIL2BAN_ADDON_BLOCKLIST_I18N);
+        $pending = '; <span class="queued">'.$pending.'</span> '.__('queued', 'wpf2b-addon-blocklist');
     }
-    $total              = __('total', WP_FAIL2BAN_ADDON_BLOCKLIST_I18N);
-    $last_polled        = __('At last polling', WP_FAIL2BAN_ADDON_BLOCKLIST_I18N);
-    $last_polled_time   = __('Last polled', WP_FAIL2BAN_ADDON_BLOCKLIST_I18N);
-    $lifetime_total     = __('Lifetime total', WP_FAIL2BAN_ADDON_BLOCKLIST_I18N);
+    $total              = __('total', 'wpf2b-addon-blocklist');
+    $last_polled        = __('At last polling', 'wpf2b-addon-blocklist');
+    $last_polled_time   = __('Last polled', 'wpf2b-addon-blocklist');
+    $lifetime_total     = __('Lifetime total', 'wpf2b-addon-blocklist');
 
     return <<< HTML
     <li class="${direction}load wp-clearfix">
@@ -148,7 +148,7 @@ function dashboard_widget_summary(): void
         $html .= "</ul>\n";
 
     } else {
-        $html  = '<p class="error">'.__('Must opt in to Freemius.', WP_FAIL2BAN_ADDON_BLOCKLIST_I18N)."</p>\n";
+        $html  = '<p class="error">'.__('Must opt in to Freemius.', 'wpf2b-addon-blocklist')."</p>\n";
     }
 
     echo $html;

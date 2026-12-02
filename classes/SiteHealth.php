@@ -105,7 +105,7 @@ class SiteHealth
         if ($jail_d) {
             if (!empty($jails = glob("{$jail_d}/*.conf"))) {
                 $results = [
-                    'label'     => __('fail2ban appears to be configured to work with Blocklist', WP_FAIL2BAN_ADDON_BLOCKLIST_I18N),
+                    'label'     => __('fail2ban appears to be configured to work with Blocklist', 'wpf2b-addon-blocklist'),
                     'status'    => 'critical',
                     'badge'     => [
                         'label' => __('Security'),
@@ -125,10 +125,10 @@ class SiteHealth
 
                 if (Config::get('WP_FAIL2BAN_ADDON_BLOCKLIST_CUSTOM_JAIL')) {
                     if (is_null($maxretry = $this->ini_section_maxretry($merged_ini, 'wpf2b-blocklist-hard', $matching_section))) {
-                        $results['label']       = __('No custom jail found', WP_FAIL2BAN_ADDON_BLOCKLIST_I18N);
+                        $results['label']       = __('No custom jail found', 'wpf2b-addon-blocklist');
                         $results['description'] = sprintf(
                             '<p>%s</p>',
-                            __('WP fail2ban Blocklist is configured to use a custom jail, but no matching jail was found.', WP_FAIL2BAN_ADDON_BLOCKLIST_I18N)
+                            __('WP fail2ban Blocklist is configured to use a custom jail, but no matching jail was found.', 'wpf2b-addon-blocklist')
                         );
                         $results['actions']     = sprintf(
                             '<p><a href="%s" target="_blank">%s</a> <span class="dashicons dashicons-external"></span></p>',
@@ -136,11 +136,11 @@ class SiteHealth
                                 'https://docs.wp-fail2ban.com/projects/wp-fail2ban-blocklist/en/%s/configuration/fail2ban.html#custom-jail',
                                 WP_FAIL2BAN_ADDON_BLOCKLIST_VER_SHORT
                             ),
-                            __('Read more about Custom Jails', WP_FAIL2BAN_ADDON_BLOCKLIST_I18N)
+                            __('Read more about Custom Jails', 'wpf2b-addon-blocklist')
                         );
 
                     } elseif ($maxretry > 1) {
-                        $results['label']       = __('maxretry must be set to 1', WP_FAIL2BAN_ADDON_BLOCKLIST_I18N);
+                        $results['label']       = __('maxretry must be set to 1', 'wpf2b-addon-blocklist');
                         $results['description'] = sprintf(
                             '<p>%s</p><p>%s</p><p>%s</p>',
                             sprintf(
@@ -152,13 +152,13 @@ class SiteHealth
                             ),
                             sprintf(
                                 /* translators: 1: maxretry, 2: the digit 1 */
-                                __('The Blocklist Network Service (BNS) provides IP addresses that should be banned <em>immediately</em>. To do that, %1$s must be set to %2$s.', WP_FAIL2BAN_ADDON_BLOCKLIST_I18N),
+                                __('The Blocklist Network Service (BNS) provides IP addresses that should be banned <em>immediately</em>. To do that, %1$s must be set to %2$s.', 'wpf2b-addon-blocklist'),
                                 '<code>maxretry</code>',
                                 '<code>1</code>'
                             ),
                             sprintf(
                                 /* translators: 1: section name, 2: maxretry, 3: number of retries */
-                                __('You have a custom jail configured &mdash; %1$s &mdash; but %2$s is currently set to %3$s', WP_FAIL2BAN_ADDON_BLOCKLIST_I18N),
+                                __('You have a custom jail configured &mdash; %1$s &mdash; but %2$s is currently set to %3$s', 'wpf2b-addon-blocklist'),
                                 "<code>{$matching_section}</code>",
                                 '<code>maxretry</code>',
                                 "<code>{$maxretry}</code>"
@@ -171,7 +171,7 @@ class SiteHealth
                             '<p>%s</p>',
                             sprintf(
                                 /* translators: %s: maxretry = 1 */
-                                __('You are using a custom jail with %s.', WP_FAIL2BAN_ADDON_BLOCKLIST_I18N),
+                                __('You are using a custom jail with %s.', 'wpf2b-addon-blocklist'),
                                 '<code>maxretry = 1</code>'
                             )
                         );
@@ -186,7 +186,7 @@ class SiteHealth
                     return [];
 
                 } elseif ($maxretry > 1) {
-                    $results['label']       = __('maxretry must be set to 1', WP_FAIL2BAN_ADDON_BLOCKLIST_I18N);
+                    $results['label']       = __('maxretry must be set to 1', 'wpf2b-addon-blocklist');
                     $results['description'] = sprintf(
                         '<p>%s</p><p>%s</p><p>%s</p><p>%s</p>',
                         sprintf(
@@ -198,20 +198,20 @@ class SiteHealth
                         ),
                         sprintf(
                             /* translators: 1: maxretry, 2: the digit 1 */
-                            __('The Blocklist Network Service (BNS) provides IP addresses that should be banned <em>immediately</em>. To do that, %1$s must be set to %2$s.', WP_FAIL2BAN_ADDON_BLOCKLIST_I18N),
+                            __('The Blocklist Network Service (BNS) provides IP addresses that should be banned <em>immediately</em>. To do that, %1$s must be set to %2$s.', 'wpf2b-addon-blocklist'),
                             '<code>maxretry</code>',
                             '<code>1</code>'
                         ),
                         sprintf(
                             /* translators: 1: section name, 2: maxretry, 3: number of retries */
-                            __('In the %1$s jail %2$s is currently set to %3$s', WP_FAIL2BAN_ADDON_BLOCKLIST_I18N),
+                            __('In the %1$s jail %2$s is currently set to %3$s', 'wpf2b-addon-blocklist'),
                             "<code>{$matching_section}</code>",
                             '<code>maxretry</code>',
                             "<code>{$maxretry}</code>"
                         ),
                         sprintf(
                             /* translators: %s: maxretry = 1 */
-                            __('If setting %s is not suitable for your requirements you will need to use a custom jail for the Blocklist.', WP_FAIL2BAN_ADDON_BLOCKLIST_I18N),
+                            __('If setting %s is not suitable for your requirements you will need to use a custom jail for the Blocklist.', 'wpf2b-addon-blocklist'),
                             '<code>maxretry = 1</code>'
                         )
                     );
@@ -221,7 +221,7 @@ class SiteHealth
                             'https://docs.wp-fail2ban.com/projects/wp-fail2ban-blocklist/en/%s/configuration/fail2ban.html#custom-jail',
                             WP_FAIL2BAN_ADDON_BLOCKLIST_VER_SHORT
                         ),
-                        __('Read more about Custom Jails', WP_FAIL2BAN_ADDON_BLOCKLIST_I18N)
+                        __('Read more about Custom Jails', 'wpf2b-addon-blocklist')
                     );
 
                 } else { // woo!
@@ -229,7 +229,7 @@ class SiteHealth
                         '<p>%s</p>',
                         sprintf(
                             /* translators: %s: maxretry = 1 */
-                            __('You are using the standard hard jail with %s.', WP_FAIL2BAN_ADDON_BLOCKLIST_I18N),
+                            __('You are using the standard hard jail with %s.', 'wpf2b-addon-blocklist'),
                             '<code>maxretry = 1</code>'
                         )
                     );
@@ -306,18 +306,18 @@ class SiteHealth
                 'label' => __('Security'),
                 'color' => 'blue'
             ],
-            'description'   => sprintf('<p>%s</p>', __('The Secret Key is used to authenticate with the Blocklist Network Service (BNS).', WP_FAIL2BAN_ADDON_BLOCKLIST_I18N)),
+            'description'   => sprintf('<p>%s</p>', __('The Secret Key is used to authenticate with the Blocklist Network Service (BNS).', 'wpf2b-addon-blocklist')),
             'actions'       => '',
             'test'          => 'wp_fail2ban_blocklist_secret_key'
         ];
 
         try {
             RestRoute::get_secret_keys();
-            $results['label'] = __('There seems to be a valid Secret Key', WP_FAIL2BAN_ADDON_BLOCKLIST_I18N);
+            $results['label'] = __('There seems to be a valid Secret Key', 'wpf2b-addon-blocklist');
             $results['status'] = 'good';
 
         } catch (\RuntimeException $e) {
-            $results['label'] = __('No valid Secret Key could be found', WP_FAIL2BAN_ADDON_BLOCKLIST_I18N);
+            $results['label'] = __('No valid Secret Key could be found', 'wpf2b-addon-blocklist');
             $results['status'] = 'critical';
 
             if (null === ($fs = wpf2b_addon_blocklist_fs())) {
@@ -328,12 +328,12 @@ class SiteHealth
                 $results['description'] .= sprintf(
                     '<p>%s</p>',
                     sprintf(
-                        __('Please %s to get help with resolving this.', WP_FAIL2BAN_ADDON_BLOCKLIST_I18N),
+                        __('Please %s to get help with resolving this.', 'wpf2b-addon-blocklist'),
                         sprintf(
                             '<a href="%s&summary=%s">%s</a>',
                             $fs->contact_url('technical_support', 'Failed Site Health check.'),
                             urlencode('No Secret Key found'),
-                            __('contact support', WP_FAIL2BAN_ADDON_BLOCKLIST_I18N)
+                            __('contact support', 'wpf2b-addon-blocklist')
                         )
                     )
                 );
@@ -343,10 +343,10 @@ class SiteHealth
                 $results['description'] .= sprintf(
                     '<p>%s</p>',
                     sprintf(
-                        __('Please join the %s to get help with resolving this.', WP_FAIL2BAN_ADDON_BLOCKLIST_I18N),
+                        __('Please join the %s to get help with resolving this.', 'wpf2b-addon-blocklist'),
                         sprintf(
                             '<a href="https://forums.invis.net/c/wp-fail2ban-blocklist/support/37" target="_blank">%s</a> <span class="dashicons dashicons-external"></span>',
-                            __('Forum support', WP_FAIL2BAN_ADDON_BLOCKLIST_I18N)
+                            __('Forum support', 'wpf2b-addon-blocklist')
                         )
                     )
                 );
@@ -354,7 +354,7 @@ class SiteHealth
             } else {
                 // expected - not opted in
                 $results['description'] .= sprintf('<p>%s</p>', __('You have not connected to Freemius. Blocklist will not work without connecting.'));
-                $results['actions']      = sprintf('<p><a href="%s">%s</a></p>', network_admin_url('admin.php?page=wp-fail2ban_addon_blocklist'), __('Connect to Freemius', WP_FAIL2BAN_ADDON_BLOCKLIST_I18N));
+                $results['actions']      = sprintf('<p><a href="%s">%s</a></p>', network_admin_url('admin.php?page=wp-fail2ban_addon_blocklist'), __('Connect to Freemius', 'wpf2b-addon-blocklist'));
             }
         }
 

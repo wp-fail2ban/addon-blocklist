@@ -10,7 +10,7 @@ namespace com\wp_fail2ban\addons\Blocklist;
 // @codeCoverageIgnoreStart
 
 if (!defined('WP_FAIL2BAN_ADDON_BLOCKLIST_VER')) {
-    define('WP_FAIL2BAN_ADDON_BLOCKLIST_VER', '2.1.1');
+    define('WP_FAIL2BAN_ADDON_BLOCKLIST_VER', '2.2.0');
 }
 if (!defined('WP_FAIL2BAN_ADDON_BLOCKLIST_VER_SHORT')) {
     define('WP_FAIL2BAN_ADDON_BLOCKLIST_VER_SHORT', '2');

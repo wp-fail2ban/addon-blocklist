@@ -71,12 +71,12 @@ HTML;
     public function __construct()
     {
         // phpcs:disable Generic.Functions.FunctionCallArgumentSpacing
-        $this->__['logging-log-blocklist']     = __('Blocklist', WP_FAIL2BAN_ADDON_BLOCKLIST_I18N);
+        $this->__['logging-log-blocklist']     = __('Blocklist', 'wpf2b-addon-blocklist');
 
-        $this->__['ips']            = __('IPs',         WP_FAIL2BAN_ADDON_BLOCKLIST_I18N);
-        $this->__['ignore-ips']     = __('Ignore IPs',  WP_FAIL2BAN_ADDON_BLOCKLIST_I18N);
-        $this->__['advanced']       = __('Advanced',    WP_FAIL2BAN_ADDON_BLOCKLIST_I18N);
-        $this->__['custom-jail']    = __('Custom Jail', WP_FAIL2BAN_ADDON_BLOCKLIST_I18N);
+        $this->__['ips']            = __('IPs',         'wpf2b-addon-blocklist');
+        $this->__['ignore-ips']     = __('Ignore IPs',  'wpf2b-addon-blocklist');
+        $this->__['advanced']       = __('Advanced',    'wpf2b-addon-blocklist');
+        $this->__['custom-jail']    = __('Custom Jail', 'wpf2b-addon-blocklist');
         // phpcs:enable
 
         parent::__construct('addon-blocklist-settings', '++ Blocklist');
@@ -115,14 +115,14 @@ HTML;
     {
         $this->add_help_tab('ips', [
             $this->help_entry('ignore-ips', [
-                __('A list of full IPv4 addresses in CIDR notation (/32 is assumed if missing), and/or IPv6 addresses (/128 is assumed if missing).', WP_FAIL2BAN_ADDON_BLOCKLIST_I18N),
-                __('Lines starting with "#" are comments.', WP_FAIL2BAN_ADDON_BLOCKLIST_I18N),
-                __('<strong>NB:</strong> Abbreviated CIDR like <code>127/8</code> is not supported. IPv6 addresses require <i>WP fail2ban</i> 5.0 or later.', WP_FAIL2BAN_ADDON_BLOCKLIST_I18N)
+                __('A list of full IPv4 addresses in CIDR notation (/32 is assumed if missing), and/or IPv6 addresses (/128 is assumed if missing).', 'wpf2b-addon-blocklist'),
+                __('Lines starting with "#" are comments.', 'wpf2b-addon-blocklist'),
+                __('<strong>NB:</strong> Abbreviated CIDR like <code>127/8</code> is not supported. IPv6 addresses require <i>WP fail2ban</i> 5.0 or later.', 'wpf2b-addon-blocklist')
             ])
         ]);
         $this->add_help_tab('advanced', [
             $this->help_entry('custom-jail', [
-                __('By default the Blocklist add-on uses the existing <tt>hard</tt> and <tt>soft</tt> jails. To use a custom jail enable this option.', WP_FAIL2BAN_ADDON_BLOCKLIST_I18N),
+                __('By default the Blocklist add-on uses the existing <tt>hard</tt> and <tt>soft</tt> jails. To use a custom jail enable this option.', 'wpf2b-addon-blocklist'),
                 $this->see_also(['WP_FAIL2BAN_ADDON_BLOCKLIST_CUSTOM_JAIL'])
             ])
         ]);
@@ -229,9 +229,9 @@ HTML;
     {
         switch ($define) {
             case 'WP_FAIL2BAN_ADDON_BLOCKLIST_IGNORE_IPS':
-                return __('A list of IP addresses in CIDR notation.', WP_FAIL2BAN_ADDON_BLOCKLIST_I18N);
+                return __('A list of IP addresses in CIDR notation.', 'wpf2b-addon-blocklist');
             case 'WP_FAIL2BAN_ADDON_BLOCKLIST_CUSTOM_JAIL':
-                return __('Use a custom <tt>fail2ban</tt> jail.', WP_FAIL2BAN_ADDON_BLOCKLIST_I18N);
+                return __('Use a custom <tt>fail2ban</tt> jail.', 'wpf2b-addon-blocklist');
             default:
                 return $null;
         }

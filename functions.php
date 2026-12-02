@@ -95,7 +95,7 @@ function wp_fail2ban_register_plugin(): void
             'fail'          => 'hard',
             'priority'      => LOG_NOTICE,
             'event_class'   => 'block',
-            'event_desc'    => __('Immediate', WP_FAIL2BAN_ADDON_BLOCKLIST_I18N),
+            'event_desc'    => __('Immediate', 'wpf2b-addon-blocklist'),
             'event_id'      => 0x0004,
             'message'       => 'Immediately block connections',
             'vars'          => []
@@ -105,7 +105,7 @@ function wp_fail2ban_register_plugin(): void
             'fail'          => 'soft',
             'priority'      => LOG_NOTICE,
             'event_class'   => 'block',
-            'event_desc'    => __('Recommended', WP_FAIL2BAN_ADDON_BLOCKLIST_I18N),
+            'event_desc'    => __('Recommended', 'wpf2b-addon-blocklist'),
             'event_id'      => 0x0008,
             'message'       => 'Consider blocking connections',
             'vars'          => []

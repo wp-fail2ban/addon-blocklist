@@ -79,7 +79,7 @@ function get_extra_spash_info(): string
             RestRoute::get_secret_keys();
             $html .= sprintf(
                 '<span class="ok">%s</span>',
-                __('Secret Key OK.', WP_FAIL2BAN_ADDON_BLOCKLIST_I18N)
+                __('Secret Key OK.', 'wpf2b-addon-blocklist')
             );
 
         } catch (\RuntimeException $e) {
@@ -90,30 +90,30 @@ function get_extra_spash_info(): string
                 // email support
                 $html .= sprintf(
                     '<span class="error"><b>%s</b></span>',
-                    __('No Secret Key.', WP_FAIL2BAN_ADDON_BLOCKLIST_I18N)
+                    __('No Secret Key.', 'wpf2b-addon-blocklist')
                 );
                 $html .= '&nbsp;';
                 $html .= sprintf(
                     '<a href="%s&summary=%s">%s</a>.',
                     $fs->contact_url('technical_support', 'Error message in Summary box.'),
                     urlencode('No Secret Key found'),
-                    __('Contact Support', WP_FAIL2BAN_ADDON_BLOCKLIST_I18N)
+                    __('Contact Support', 'wpf2b-addon-blocklist')
                 );
 
             } elseif ($fs->is_registered() && $fs->is_tracking_allowed()) {
                 // forum support
                 $html .= sprintf(
                     '<span class="error"><b>%s</b></span>',
-                    __('No Secret Key.', WP_FAIL2BAN_ADDON_BLOCKLIST_I18N)
+                    __('No Secret Key.', 'wpf2b-addon-blocklist')
                 );
                 $html .= '&nbsp;';
                 $html .= sprintf(
                     '<a href="https://forums.invis.net/c/wp-fail2ban-blocklist/support/37" target="_blank">%s</a> <span class="dashicons dashicons-external"></span>',
-                    __('Contact Support', WP_FAIL2BAN_ADDON_BLOCKLIST_I18N)
+                    __('Contact Support', 'wpf2b-addon-blocklist')
                 );
 
             } else {
-                $html .= __('Must opt in.', WP_FAIL2BAN_ADDON_BLOCKLIST_I18N);
+                $html .= __('Must opt in.', 'wpf2b-addon-blocklist');
             }
         }
     } else {
