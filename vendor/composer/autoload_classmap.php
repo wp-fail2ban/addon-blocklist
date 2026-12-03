@@ -7,6 +7,7 @@ $baseDir = dirname($vendorDir);
 
 return array(
     'Composer\\InstalledVersions' => $vendorDir . '/composer/InstalledVersions.php',
+    'WP_fail2ban\\Addon\\Blocklist\\Canonical' => $baseDir . '/Canonical.php',
     'WP_fail2ban\\Addon\\Blocklist\\Core' => $baseDir . '/Core.php',
     'WP_fail2ban\\Addon\\Blocklist\\Init' => $baseDir . '/Init.php',
     'WP_fail2ban\\Addon\\Blocklist\\InitInterface' => $baseDir . '/InitInterface.php',
@@ -14,11 +15,15 @@ return array(
     'WP_fail2ban\\Addon\\Blocklist\\admin\\Settings' => $baseDir . '/admin/Settings.php',
     'WP_fail2ban\\Addon\\Blocklist\\admin\\Widgets' => $baseDir . '/admin/Widgets.php',
     'WP_fail2ban\\Addon\\Blocklist\\admin\\menu\\Addon' => $baseDir . '/admin/menu/Addon.php',
+    'WP_fail2ban\\Addon\\Blocklist\\cli\\Command\\StatusCommand' => $baseDir . '/cli/Command/StatusCommand.php',
+    'WP_fail2ban\\Addon\\Blocklist\\cli\\QuickStart' => $baseDir . '/cli/QuickStart.php',
     'WP_fail2ban\\Addon\\Blocklist\\lib\\Address' => $baseDir . '/lib/Address.php',
     'WP_fail2ban\\Addon\\Blocklist\\lib\\BlocklistStatus' => $baseDir . '/lib/BlocklistStatus.php',
     'WP_fail2ban\\Addon\\Blocklist\\lib\\Coder' => $baseDir . '/lib/Coder.php',
     'WP_fail2ban\\Addon\\Blocklist\\lib\\Debugger' => $baseDir . '/lib/Debugger.php',
     'WP_fail2ban\\Addon\\Blocklist\\lib\\Decoder' => $baseDir . '/lib/Decoder.php',
+    'WP_fail2ban\\Addon\\Blocklist\\lib\\Enabled' => $baseDir . '/lib/Enabled.php',
+    'WP_fail2ban\\Addon\\Blocklist\\lib\\Enablement' => $baseDir . '/lib/Enablement.php',
     'WP_fail2ban\\Addon\\Blocklist\\lib\\Encoder' => $baseDir . '/lib/Encoder.php',
     'WP_fail2ban\\Addon\\Blocklist\\lib\\Event' => $baseDir . '/lib/Event.php',
     'WP_fail2ban\\Addon\\Blocklist\\lib\\EventIds' => $baseDir . '/lib/EventIds.php',

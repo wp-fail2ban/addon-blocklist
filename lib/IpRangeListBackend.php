@@ -8,7 +8,7 @@
 
 namespace WP_fail2ban\Addon\Blocklist\lib;
 
-defined( 'ABSPATH' ) or exit; // @codeCoverageIgnore
+defined('ABSPATH') or exit; // @codeCoverageIgnore
 
 
 /**
@@ -22,12 +22,12 @@ defined( 'ABSPATH' ) or exit; // @codeCoverageIgnore
  * @template-extends \ArrayAccess<int, object>
  * @template-extends \Iterator<int, object>
  */
-interface IpRangeListBackend extends \ArrayAccess, \Countable, \Iterator {
+interface IpRangeListBackend extends \ArrayAccess, \Countable, \Iterator
+{
+    /**
+     * @throws \InvalidArgumentException
+     */
+    public function containsIP(string $ip): bool;
 
-	/**
-	 * @throws \InvalidArgumentException
-	 */
-	public function containsIP( string $ip ): bool;
-
-	public function containsBinaryIP( string $binIP, ?int $version = null ): bool;
+    public function containsBinaryIP(string $binIP, ?int $version = null): bool;
 }

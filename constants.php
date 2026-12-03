@@ -4,6 +4,8 @@
  *
  * @package wp-fail2ban-addon-blocklist
  * @since   1.0.0
+ * 
+ * @phpcs:disable WordPress.NamingConventions.PrefixAllGlobals.NonPrefixedNamespaceFound -- Namespace predates PCP.
  */
 
 namespace WP_fail2ban\Addon\Blocklist;
@@ -13,16 +15,13 @@ defined('ABSPATH') or exit;
 // @codeCoverageIgnoreStart
 
 if (!defined('WP_FAIL2BAN_ADDON_BLOCKLIST_VER')) {
-    define('WP_FAIL2BAN_ADDON_BLOCKLIST_VER', '3.0.1');
+    define('WP_FAIL2BAN_ADDON_BLOCKLIST_VER', '3.1.0');
 }
 if (!defined('WP_FAIL2BAN_ADDON_BLOCKLIST_VER_SHORT')) {
     define('WP_FAIL2BAN_ADDON_BLOCKLIST_VER_SHORT', '3');
 }
 if (!defined('WP_FAIL2BAN_ADDON_BLOCKLIST_VER_MEDIUM')) {
-    define('WP_FAIL2BAN_ADDON_BLOCKLIST_VER_MEDIUM', '3.0');
-}
-if (!defined('WP_FAIL2BAN_ADDON_BLOCKLIST_I18N')) {
-    define('WP_FAIL2BAN_ADDON_BLOCKLIST_I18N', 'wpf2b-addon-blocklist');
+    define('WP_FAIL2BAN_ADDON_BLOCKLIST_VER_MEDIUM', '3.1');
 }
 if (!defined('WP_FAIL2BAN_ADDON_BLOCKLIST_DIR')) {
     define('WP_FAIL2BAN_ADDON_BLOCKLIST_DIR', __DIR__);
@@ -59,5 +58,8 @@ if (!defined('WP_FAIL2BAN_ADDON_BLOCKLIST_STATS_DEFAULT')) {
 }
 if (!defined('WP_FAIL2BAN_ADDON_BLOCKLIST_MESSAGE_SLUG')) {
     define('WP_FAIL2BAN_ADDON_BLOCKLIST_MESSAGE_SLUG', 'WPf2b++/blocklist');
+}
+if (!defined('WP_FAIL2BAN_ADDON_BLOCKLIST_OPTION_ENABLED')) {
+    define('WP_FAIL2BAN_ADDON_BLOCKLIST_OPTION_ENABLED', 'wpf2b_addon_blocklist_enabled');
 }
 

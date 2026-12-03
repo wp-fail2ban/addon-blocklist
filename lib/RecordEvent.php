@@ -11,27 +11,29 @@
 
 namespace WP_fail2ban\Addon\Blocklist\lib;
 
-defined( 'ABSPATH' ) or exit; // @codeCoverageIgnore
+defined('ABSPATH') or exit; // @codeCoverageIgnore
 
 
 /**
  * @since  3.0.0
  */
-final class RecordEvent {
+final class RecordEvent
+{
+    public function __construct(
+        private readonly int $eventId,
+    ) {
+    }
 
-	public function __construct(
-		private readonly int $eventId,
-	) {
-	}
+    public static function of(int $eventId): self
+    {
+        return new self($eventId);
+    }
 
-	public static function of( int $eventId ): self {
-		return new self( $eventId );
-	}
-
-	/**
-	 * @throws void
-	 */
-	public function __invoke( mixed ...$args ): bool {
-		return Event::save( $this->eventId );
-	}
+    /**
+     * @throws void
+     */
+    public function __invoke(mixed ...$args): bool
+    {
+        return Event::save($this->eventId);
+    }
 }

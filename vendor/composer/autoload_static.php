@@ -32,6 +32,7 @@ class ComposerStaticInitWPf2bAddonBlocklist
 
     public static $classMap = array (
         'Composer\\InstalledVersions' => __DIR__ . '/..' . '/composer/InstalledVersions.php',
+        'WP_fail2ban\\Addon\\Blocklist\\Canonical' => __DIR__ . '/../..' . '/Canonical.php',
         'WP_fail2ban\\Addon\\Blocklist\\Core' => __DIR__ . '/../..' . '/Core.php',
         'WP_fail2ban\\Addon\\Blocklist\\Init' => __DIR__ . '/../..' . '/Init.php',
         'WP_fail2ban\\Addon\\Blocklist\\InitInterface' => __DIR__ . '/../..' . '/InitInterface.php',
@@ -39,11 +40,15 @@ class ComposerStaticInitWPf2bAddonBlocklist
         'WP_fail2ban\\Addon\\Blocklist\\admin\\Settings' => __DIR__ . '/../..' . '/admin/Settings.php',
         'WP_fail2ban\\Addon\\Blocklist\\admin\\Widgets' => __DIR__ . '/../..' . '/admin/Widgets.php',
         'WP_fail2ban\\Addon\\Blocklist\\admin\\menu\\Addon' => __DIR__ . '/../..' . '/admin/menu/Addon.php',
+        'WP_fail2ban\\Addon\\Blocklist\\cli\\Command\\StatusCommand' => __DIR__ . '/../..' . '/cli/Command/StatusCommand.php',
+        'WP_fail2ban\\Addon\\Blocklist\\cli\\QuickStart' => __DIR__ . '/../..' . '/cli/QuickStart.php',
         'WP_fail2ban\\Addon\\Blocklist\\lib\\Address' => __DIR__ . '/../..' . '/lib/Address.php',
         'WP_fail2ban\\Addon\\Blocklist\\lib\\BlocklistStatus' => __DIR__ . '/../..' . '/lib/BlocklistStatus.php',
         'WP_fail2ban\\Addon\\Blocklist\\lib\\Coder' => __DIR__ . '/../..' . '/lib/Coder.php',
         'WP_fail2ban\\Addon\\Blocklist\\lib\\Debugger' => __DIR__ . '/../..' . '/lib/Debugger.php',
         'WP_fail2ban\\Addon\\Blocklist\\lib\\Decoder' => __DIR__ . '/../..' . '/lib/Decoder.php',
+        'WP_fail2ban\\Addon\\Blocklist\\lib\\Enabled' => __DIR__ . '/../..' . '/lib/Enabled.php',
+        'WP_fail2ban\\Addon\\Blocklist\\lib\\Enablement' => __DIR__ . '/../..' . '/lib/Enablement.php',
         'WP_fail2ban\\Addon\\Blocklist\\lib\\Encoder' => __DIR__ . '/../..' . '/lib/Encoder.php',
         'WP_fail2ban\\Addon\\Blocklist\\lib\\Event' => __DIR__ . '/../..' . '/lib/Event.php',
         'WP_fail2ban\\Addon\\Blocklist\\lib\\EventIds' => __DIR__ . '/../..' . '/lib/EventIds.php',

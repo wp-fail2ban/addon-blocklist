@@ -11,72 +11,85 @@ namespace WP_fail2ban\Addon\Blocklist\wpf2b\v5;
 use org\lecklider\charles\wordpress\wp_fail2ban\IpRangeList as ParentIpRangeList;
 use WP_fail2ban\Addon\Blocklist\lib\IpRangeListBackend;
 
-defined( 'ABSPATH' ) or exit; // @codeCoverageIgnore
+defined('ABSPATH') or exit; // @codeCoverageIgnore
 
 
 /**
  * @since  3.0.0
  */
-final class IpRangeListAdapter implements IpRangeListBackend {
+final class IpRangeListAdapter implements IpRangeListBackend
+{
+    private ParentIpRangeList $inner;
 
-	private ParentIpRangeList $inner;
+    /**
+     * @param string[]    $ranges
+     * @param string|null $cacheTag
+     */
+    public function __construct(array $ranges, ?string $cacheTag = null)
+    {
+        $this->inner = new ParentIpRangeList($ranges, $cacheTag);
+    }
 
-	/**
-	 * @param string[]    $ranges
-	 * @param string|null $cacheTag
-	 */
-	public function __construct( array $ranges, ?string $cacheTag = null ) {
-		$this->inner = new ParentIpRangeList( $ranges, $cacheTag );
-	}
+    public function containsIP(string $ip): bool
+    {
+        return $this->inner->containsIP($ip);
+    }
 
-	public function containsIP( string $ip ): bool {
-		return $this->inner->containsIP( $ip );
-	}
+    public function containsBinaryIP(string $binIP, ?int $version = null): bool
+    {
+        return $this->inner->containsBinaryIP($binIP, $version);
+    }
 
-	public function containsBinaryIP( string $binIP, ?int $version = null ): bool {
-		return $this->inner->containsBinaryIP( $binIP, $version );
-	}
+    public function offsetSet($offset, $value): void
+    {
+        $this->inner->offsetSet($offset, $value);
+    }
 
-	public function offsetSet( $offset, $value ): void {
-		$this->inner->offsetSet( $offset, $value );
-	}
+    public function offsetExists($offset): bool
+    {
+        return $this->inner->offsetExists($offset);
+    }
 
-	public function offsetExists( $offset ): bool {
-		return $this->inner->offsetExists( $offset );
-	}
+    public function offsetUnset($offset): void
+    {
+        $this->inner->offsetUnset($offset);
+    }
 
-	public function offsetUnset( $offset ): void {
-		$this->inner->offsetUnset( $offset );
-	}
+    #[\ReturnTypeWillChange]
+    public function offsetGet($offset)
+    {
+        return $this->inner->offsetGet($offset);
+    }
 
-	#[\ReturnTypeWillChange]
-	public function offsetGet( $offset ) {
-		return $this->inner->offsetGet( $offset );
-	}
+    public function count(): int
+    {
+        return $this->inner->count();
+    }
 
-	public function count(): int {
-		return $this->inner->count();
-	}
+    public function rewind(): void
+    {
+        $this->inner->rewind();
+    }
 
-	public function rewind(): void {
-		$this->inner->rewind();
-	}
+    #[\ReturnTypeWillChange]
+    public function current()
+    {
+        return $this->inner->current();
+    }
 
-	#[\ReturnTypeWillChange]
-	public function current() {
-		return $this->inner->current();
-	}
+    #[\ReturnTypeWillChange]
+    public function key()
+    {
+        return $this->inner->key();
+    }
 
-	#[\ReturnTypeWillChange]
-	public function key() {
-		return $this->inner->key();
-	}
+    public function next(): void
+    {
+        $this->inner->next();
+    }
 
-	public function next(): void {
-		$this->inner->next();
-	}
-
-	public function valid(): bool {
-		return $this->inner->valid();
-	}
+    public function valid(): bool
+    {
+        return $this->inner->valid();
+    }
 }

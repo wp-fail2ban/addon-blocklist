@@ -7,13 +7,14 @@
  */
 namespace    WP_fail2ban\Addon\Blocklist\Freemius;
 
+use          WP_fail2ban\Addon\Blocklist\Canonical;
 use          WP_fail2ban\Addon\Blocklist\Init;
 use          WP_fail2ban\Addon\Blocklist\InitInterface;
 use          WP_fail2ban\Addon\Blocklist\wpf2b\Port as PortRegistry;
 use          WP_fail2ban\Addon\Blocklist\wpf2b\Ports;
 use          WP_fail2ban\Lib\Activation\VersionTest;
 
-
+// @codeCoverageIgnoreStart
 
 defined('ABSPATH') or exit;
 
@@ -57,6 +58,7 @@ if (! function_exists(__NAMESPACE__.'\wpf2b_addon_blocklist_fs')) {
                     'public_key'          => 'pk_02a7118d5d6b8dddbf72b18fb0f19',
                     'is_premium'          => false,
                     // If your addon is a serviceware, set this option to false.
+                    'has_premium_version' => true,
                     'has_paid_plans'      => true,
                     'trial'               => array(
                         'days'               => 14,
@@ -272,4 +274,6 @@ if (wpf2b_addon_blocklist_fs_is_parent_active_and_loaded()) {
     // Even though the parent is not activated, execute add-on for activation / uninstall hooks.
     wpf2b_addon_blocklist_fs_init();
 }
+
+Canonical::getInstance();
 

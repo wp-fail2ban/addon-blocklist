@@ -1,19 +1,19 @@
 <?php return array(
     'root' => array(
-        'name' => '__root__',
-        'pretty_version' => 'dev-develop',
-        'version' => 'dev-develop',
-        'reference' => '771e2927dbdf4474f3afb314bd9ba306a6a84e5c',
+        'name' => 'wp-fail2ban/addon-blocklist',
+        'pretty_version' => 'dev-master',
+        'version' => 'dev-master',
+        'reference' => 'a111c91ac573029be72dc9a076df0299cd8f63f6',
         'type' => 'library',
         'install_path' => __DIR__ . '/../../',
         'aliases' => array(),
         'dev' => true,
     ),
     'versions' => array(
-        '__root__' => array(
-            'pretty_version' => 'dev-develop',
-            'version' => 'dev-develop',
-            'reference' => '771e2927dbdf4474f3afb314bd9ba306a6a84e5c',
+        'wp-fail2ban/addon-blocklist' => array(
+            'pretty_version' => 'dev-master',
+            'version' => 'dev-master',
+            'reference' => 'a111c91ac573029be72dc9a076df0299cd8f63f6',
             'type' => 'library',
             'install_path' => __DIR__ . '/../../',
             'aliases' => array(),

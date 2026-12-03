@@ -2,9 +2,9 @@
 /*
  * Plugin Name: WP fail2ban Blocklist
  * Plugin URI: https://addons.wp-fail2ban.com/blocklist/
- * Description: A collaborative preemptive blocklist.
+ * Description: Block hostile IP addresses before they attack your site, using intelligence shared by participating WP fail2ban installations.
  * Text Domain: wpf2b-addon-blocklist
- * Version: 3.0.1
+ * Version: 3.1.0
  * Author: Charles Lecklider
  * Author URI: https://invis.net/
  * License: GPLv3
@@ -47,6 +47,8 @@
  * WP fail2ban Blocklist Add-on
  *
  * @package wp-fail2ban-addon-blocklist
+ * 
+ * @phpcs:disable WordPress.NamingConventions.PrefixAllGlobals.NonPrefixedNamespaceFound -- Namespace predates PCP.
  */
 namespace WP_fail2ban\Addon\Blocklist;
 
@@ -55,10 +57,7 @@ namespace WP_fail2ban\Addon\Blocklist;
 defined('ABSPATH') or exit;
 
 require_once __DIR__.'/constants.php';
-$autoload = is_file(__DIR__.'/vendor/autoload.php')
-    ? __DIR__.'/vendor/autoload.php'
-    : dirname(__DIR__).'/vendor/autoload.php';
-require_once $autoload;
+require_once __DIR__.'/vendor/autoload.php';
 require_once __DIR__.'/freemius.php';
 
 // @codeCoverageIgnoreEnd

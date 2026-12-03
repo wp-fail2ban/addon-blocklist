@@ -1,0 +1,118 @@
+{
+    "$schema": "http://cyclonedx.org/schema/bom-1.5.schema.json",
+    "bomFormat": "CycloneDX",
+    "specVersion": "1.5",
+    "version": 2,
+    "metadata": {
+        "tools": [
+            {
+                "name": "composer",
+                "version": "2.10.3"
+            },
+            {
+                "vendor": "cyclonedx",
+                "name": "cyclonedx-php-composer",
+                "version": "v7.0.0",
+                "externalReferences": [
+                    {
+                        "type": "distribution",
+                        "url": "https://api.github.com/repos/CycloneDX/cyclonedx-php-composer/zipball/39706996613e0f01661421d23337c9cedb499f84",
+                        "comment": "dist reference: 39706996613e0f01661421d23337c9cedb499f84"
+                    },
+                    {
+                        "type": "vcs",
+                        "url": "https://github.com/CycloneDX/cyclonedx-php-composer.git",
+                        "comment": "source reference: 39706996613e0f01661421d23337c9cedb499f84"
+                    },
+                    {
+                        "type": "website",
+                        "url": "https://github.com/CycloneDX/cyclonedx-php-composer/#readme",
+                        "comment": "as detected from Composer manifest 'homepage'"
+                    },
+                    {
+                        "type": "issue-tracker",
+                        "url": "https://github.com/CycloneDX/cyclonedx-php-composer/issues",
+                        "comment": "as detected from Composer manifest 'support.issues'"
+                    },
+                    {
+                        "type": "vcs",
+                        "url": "https://github.com/CycloneDX/cyclonedx-php-composer/",
+                        "comment": "as detected from Composer manifest 'support.source'"
+                    }
+                ]
+            },
+            {
+                "vendor": "cyclonedx",
+                "name": "cyclonedx-library",
+                "version": "v5.1.0",
+                "externalReferences": [
+                    {
+                        "type": "distribution",
+                        "url": "https://api.github.com/repos/CycloneDX/cyclonedx-php-library/zipball/67afe06a53fb28e5c80437b24474fd60cac4b29e",
+                        "comment": "dist reference: 67afe06a53fb28e5c80437b24474fd60cac4b29e"
+                    },
+                    {
+                        "type": "vcs",
+                        "url": "https://github.com/CycloneDX/cyclonedx-php-library.git",
+                        "comment": "source reference: 67afe06a53fb28e5c80437b24474fd60cac4b29e"
+                    },
+                    {
+                        "type": "website",
+                        "url": "https://github.com/CycloneDX/cyclonedx-php-library/#readme",
+                        "comment": "as detected from Composer manifest 'homepage'"
+                    },
+                    {
+                        "type": "documentation",
+                        "url": "https://cyclonedx-php-library.readthedocs.io",
+                        "comment": "as detected from Composer manifest 'support.docs'"
+                    },
+                    {
+                        "type": "issue-tracker",
+                        "url": "https://github.com/CycloneDX/cyclonedx-php-library/issues",
+                        "comment": "as detected from Composer manifest 'support.issues'"
+                    },
+                    {
+                        "type": "vcs",
+                        "url": "https://github.com/CycloneDX/cyclonedx-php-library/",
+                        "comment": "as detected from Composer manifest 'support.source'"
+                    }
+                ]
+            },
+            {
+                "name": "cyclonedx-editor-validator",
+                "vendor": "Festo SE & Co. KG",
+                "version": "1.0.2"
+            }
+        ],
+        "component": {
+            "bom-ref": "wp-fail2ban/addon-blocklist-dev-master",
+            "type": "application",
+            "name": "addon-blocklist",
+            "version": "3.1.0",
+            "group": "wp-fail2ban",
+            "purl": "pkg:composer/wp-fail2ban/addon-blocklist@3.1.0",
+            "properties": [
+                {
+                    "name": "cdx:composer:package:distReference",
+                    "value": "a111c91ac573029be72dc9a076df0299cd8f63f6"
+                },
+                {
+                    "name": "cdx:composer:package:sourceReference",
+                    "value": "a111c91ac573029be72dc9a076df0299cd8f63f6"
+                },
+                {
+                    "name": "cdx:composer:package:type",
+                    "value": "library"
+                }
+            ]
+        },
+        "timestamp": "2026-12-03T02:26:02+00:00"
+    },
+    "dependencies": [
+        {
+            "ref": "wp-fail2ban/addon-blocklist-dev-master",
+            "dependsOn": []
+        }
+    ],
+    "serialNumber": "urn:uuid:caaa7341-2387-4630-b8e9-9521c66a5b60"
+}

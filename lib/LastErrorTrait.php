@@ -6,29 +6,32 @@
 
 namespace WP_fail2ban\Addon\Blocklist\lib;
 
-trait LastErrorTrait {
+trait LastErrorTrait
+{
+    private static string $last_error = '';
 
-	private static string $last_error = '';
+    /**
+     * @param string      $msg   Error message
+     * @return void
+     */
+    private static function set_last_error(string $msg): void
+    {
+        self::$last_error = $msg;
+    }
 
-	/**
-	 * @param string $msg   Error message
-	 * @return void
-	 */
-	private static function set_last_error( string $msg ): void {
-		self::$last_error = $msg;
-	}
+    /**
+     * @return string  Last error
+     */
+    public static function get_last_error(): string
+    {
+        return self::$last_error;
+    }
 
-	/**
-	 * @return string  Last error
-	 */
-	public static function get_last_error(): string {
-		return self::$last_error;
-	}
-
-	/**
-	 * @return void
-	 */
-	public static function clear_last_error(): void {
-		self::$last_error = '';
-	}
+    /**
+     * @return void
+     */
+    public static function clear_last_error(): void
+    {
+        self::$last_error = '';
+    }
 }

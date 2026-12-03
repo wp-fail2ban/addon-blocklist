@@ -7,46 +7,47 @@
  */
 namespace WP_fail2ban\Addon\Blocklist\lib;
 
-trait SingletonTrait {
+trait SingletonTrait
+{
+    /**
+     * @since  3.0.0
+     * @var static|null
+     */
+    protected static $instance = null;
 
-	/**
-	 * @since  3.0.0
-	 * @var static|null
-	 */
-	protected static $instance = null;
+    /**
+     * Get instance
+     *
+     * @since  3.0.0
+     *
+     * @param  static|null    $instance
+     * @throws void
+     * @return static
+     */
+    public static function getInstance($instance = null)
+    {
+        if (null === self::$instance) {
+            if (null === $instance) {
+                /**
+                 * @TODO Fix once PHPStan hadles this properly.
+                 * 
+                 * final constructor doesn't work, nor does consistent constructor.
+                 */
+                self::$instance = new static(); // @phpstan-ignore new.static
+                self::$instance->initialize();
+            } else {
+                self::$instance = $instance;
+            }
+        }
+        return self::$instance;
+    }
 
-	/**
-	 * Get instance
-	 *
-	 * @since  3.0.0
-	 *
-	 * @param  static|null $instance
-	 * @throws void
-	 * @return static
-	 */
-	public static function getInstance( $instance = null ) {
-		if ( null === self::$instance ) {
-			if ( null === $instance ) {
-				/**
-				 * @TODO Fix once PHPStan hadles this properly.
-				 *
-				 * final constructor doesn't work, nor does consistent constructor.
-				 */
-				self::$instance = new static(); // @phpstan-ignore new.static
-				self::$instance->initialize();
-			} else {
-				self::$instance = $instance;
-			}
-		}
-		return self::$instance;
-	}
-
-	/**
-	 * Initialize
-	 *
-	 * @since  3.0.0
-	 *
-	 * @return void
-	 */
-	protected function initialize(): void {}
+    /**
+     * Initialize
+     *
+     * @since  3.0.0
+     *
+     * @return void
+     */
+    protected function initialize(): void {}
 }

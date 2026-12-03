@@ -10,257 +10,294 @@
 
 namespace WP_fail2ban\Addon\Blocklist\wpf2b\v6\admin\settings\autogen;
 
-defined( 'ABSPATH' ) or exit; // @codeCoverageIgnore
+defined('ABSPATH') or exit; // @codeCoverageIgnore
 
 /**
  * Tab: Blocklist
  *
  * @phpstan-import-type TabBaseSettingsType from \WP_fail2ban\Types\admin\lib\settings\TabBase
  */
-trait TabBlocklistTrait {
+trait TabBlocklistTrait
+{
+    /**
+     * Settings page slug.
+     *
+     * @since 6.3.0
+     * @throws void
+     * @return string
+     */
+    protected function settingsPage(): string
+    {
+        return 'wp-fail2ban-addon-blocklist-settings';
+    }
 
-	/**
-	 * Settings page slug.
-	 *
-	 * @since 6.3.0
-	 * @throws void
-	 * @return string
-	 */
-	protected function settingsPage(): string {
-		return 'wp-fail2ban-addon-blocklist-settings';
-	}
+    /**
+     * Help sidebar documentation link.
+     *
+     * @since 6.3.0
+     * @throws void
+     * @return string
+     */
+    protected function helpLinkDocs(): string
+    {
+        return 'https://life-with.wp-fail2ban.com/add-ons/blocklist/configuration/advanced/';
+    }
 
-	/**
-	 * Help sidebar documentation link.
-	 *
-	 * @since 6.3.0
-	 * @throws void
-	 * @return string
-	 */
-	protected function helpLinkDocs(): string {
-		return 'https://life-with.wp-fail2ban.com/add-ons/blocklist/configuration/advanced/';
-	}
+    /**
+     * Set up the current screen help.
+     *
+     * @since 6.0.0
+     * @throws void
+     * @return void
+     */
+    public function current_screen(): void
+    {
+        parent::current_screen();
 
-	/**
-	 * Set up the current screen help.
-	 *
-	 * @since 6.0.0
-	 * @throws void
-	 * @return void
-	 */
-	public function current_screen(): void {
-		parent::current_screen();
+        $this->add_help_tab('addon-blocklist-general', [
+            $this->help_entry('enabled', [
+                $this->dashicon('admin-settings').__('Participate in the Blocklist Network Service through WP fail2ban', 'wpf2b-addon-blocklist'),
+                __('The same control appears on the Quick Start card. Freemius remains a separate requirement for the add-on to run. A PHP constant in <tt>wp-config.php</tt> takes priority over the saved value and locks both controls.', 'wpf2b-addon-blocklist'),
+                $this->reference(['WP_FAIL2BAN_ADDON_BLOCKLIST_ENABLED']),
+            ]),
+        ], [
+        '<div class="help-text-pre">',
+            __('When this add-on is enabled and Freemius is connected, Blocklist registers its hooks and talks to the Blocklist Network Service. When it is disabled, those hooks stay off even after Freemius is connected.', 'wpf2b-addon-blocklist'),
+            $this->see_also([
+                [
+                    'url' => \WP_fail2ban\Addon\Blocklist\wpf2b\v6\admin\settings\autogen\Linker::DOCS_LINK_BASE.'/operating.html',
+                    'text' => 'Operating Blocklist',
+                    'title' => 'WP fail2ban Blocklist documentation',
+                ],
+            ]),
+        '</div>',
+        ], []);
 
-		$this->add_help_tab(
-			'addon-blocklist-ips',
-			array(
-				$this->help_entry(
-					'ignore-ips',
-					array(
-						$this->dashicon( 'admin-settings' ) . __( 'Exclude listed addresses and networks from BNS deliveries', 'wpf2b-addon-blocklist' ),
-						__( 'Use this for infrastructure that must remain reachable, such as an upstream service whose shared address could otherwise be delivered by BNS.', 'wpf2b-addon-blocklist' ),
-						__( 'Every address in a listed CIDR is excluded. Use WP fail2ban\'s separate ignore-address control for locally observed requests, and retain <tt>fail2ban</tt>\'s <tt>ignoreip</tt> as an independent host-side safeguard.', 'wpf2b-addon-blocklist' ),
-						__( 'Enter complete IPv4 or IPv6 addresses and CIDR ranges. Abbreviated IPv4 CIDR such as <tt>127/8</tt> is not supported.', 'wpf2b-addon-blocklist' ),
-						$this->reference( array( 'WP_FAIL2BAN_ADDON_BLOCKLIST_IGNORE_IPS' ) ),
-					)
-				),
-			),
-			array(
-				'<div class="help-text-pre">',
-				__( 'This list applies only to addresses received from BNS. It does not stop locally observed WordPress events from being supplied to the service.', 'wpf2b-addon-blocklist' ),
-				$this->see_also(
-					array(
-						array(
-							'url'   => \WP_fail2ban\Addon\Blocklist\wpf2b\v6\admin\settings\autogen\Linker::DOCS_LINK_BASE . '/operating.html',
-							'text'  => 'Operating Blocklist',
-							'title' => 'WP fail2ban Blocklist documentation',
-						),
-					)
-				),
-				'</div>',
-			),
-			array()
-		);
+        $this->add_help_tab('addon-blocklist-ips', [
+            $this->help_entry('ignore-ips', [
+                $this->dashicon('admin-settings').__('Exclude listed addresses and networks from BNS deliveries', 'wpf2b-addon-blocklist'),
+                __('Use this for infrastructure that must remain reachable, such as an upstream service whose shared address could otherwise be delivered by BNS.', 'wpf2b-addon-blocklist'),
+                __('Every address in a listed CIDR is excluded. Use WP fail2ban\'s separate ignore-address control for locally observed requests, and retain <tt>fail2ban</tt>\'s <tt>ignoreip</tt> as an independent host-side safeguard.', 'wpf2b-addon-blocklist'),
+                __('Enter complete IPv4 or IPv6 addresses and CIDR ranges. Abbreviated IPv4 CIDR such as <tt>127/8</tt> is not supported.', 'wpf2b-addon-blocklist'),
+                $this->reference(['WP_FAIL2BAN_ADDON_BLOCKLIST_IGNORE_IPS']),
+            ]),
+        ], [
+        '<div class="help-text-pre">',
+            __('This list applies only to addresses received from BNS. It does not stop locally observed WordPress events from being supplied to the service.', 'wpf2b-addon-blocklist'),
+            $this->see_also([
+                [
+                    'url' => \WP_fail2ban\Addon\Blocklist\wpf2b\v6\admin\settings\autogen\Linker::DOCS_LINK_BASE.'/operating.html',
+                    'text' => 'Operating Blocklist',
+                    'title' => 'WP fail2ban Blocklist documentation',
+                ],
+            ]),
+        '</div>',
+        ], []);
 
-		$this->add_help_tab(
-			'addon-blocklist-advanced',
-			array(
-				$this->help_entry(
-					'custom-jail',
-					array(
-						$this->dashicon( 'admin-settings' ) . __( 'Use the dedicated Blocklist message format and facility', 'wpf2b-addon-blocklist' ),
-						__( 'When disabled, the add-on writes an unprefixed hard message through <tt>WP_FAIL2BAN_AUTH_LOG</tt>, so the main <tt>wordpress-hard</tt> filter can match it.', 'wpf2b-addon-blocklist' ),
-						__( 'When enabled, the add-on adds the Blocklist prefix and uses the facility below. The shipped <tt>wpf2b-blocklist-hard</tt> filter matches that message; the main <tt>wordpress-hard</tt> filter does not.', 'wpf2b-addon-blocklist' ),
-						$this->dashicon( 'warning' ) . __( 'Enable this only after installing a dedicated jail with <tt>maxretry = 1</tt>. Its actions must ban locally and omit actions that report addresses to external services.', 'wpf2b-addon-blocklist' ),
-						$this->reference( array( 'WP_FAIL2BAN_ADDON_BLOCKLIST_CUSTOM_JAIL' ) ),
-					)
-				),
-				$this->help_entry(
-					'logging-log-blocklist',
-					array(
-						$this->dashicon( 'admin-settings' ) . __( 'Select the syslog facility for dedicated Blocklist messages', 'wpf2b-addon-blocklist' ),
-						__( 'This has no effect unless Custom Jail is enabled. Shared mode continues to use <tt>WP_FAIL2BAN_AUTH_LOG</tt>.', 'wpf2b-addon-blocklist' ),
-						__( 'The host logging service must route the selected facility, and the dedicated jail must read that destination. A separate facility can improve routing and visibility, but it does not isolate jail actions.', 'wpf2b-addon-blocklist' ),
-						$this->reference( array( 'WP_FAIL2BAN_ADDON_BLOCKLIST_LOG', 'WP_FAIL2BAN_ADDON_BLOCKLIST_CUSTOM_JAIL' ) ),
-					)
-				),
-			),
-			array(
-				'<div class="help-text-pre">',
-				__( 'A dedicated jail keeps acquired Blocklist intelligence out of ordinary jails whose actions report locally observed attacks to external services.', 'wpf2b-addon-blocklist' ),
-				__( 'Enabling the custom-jail setting changes the message format and facility only. A host administrator must install the filter, create a ban-only jail, validate it, and reload <tt>fail2ban</tt>.', 'wpf2b-addon-blocklist' ),
-				$this->see_also(
-					array(
-						array(
-							'url'   => \WP_fail2ban\Addon\Blocklist\wpf2b\v6\admin\settings\autogen\Linker::DOCS_LINK_BASE . '/configuration/coexistence.html',
-							'text'  => 'Coexisting with other blocklists',
-							'title' => 'WP fail2ban Blocklist documentation',
-						),
-						array(
-							'url'   => \WP_fail2ban\Addon\Blocklist\wpf2b\v6\admin\settings\autogen\Linker::DOCS_LINK_BASE . '/configuration/fail2ban.html',
-							'text'  => 'Dedicated fail2ban jail',
-							'title' => 'WP fail2ban Blocklist documentation',
-						),
-					)
-				),
-				'</div>',
-			),
-			array()
-		);
-	}
+        $this->add_help_tab('addon-blocklist-advanced', [
+            $this->help_entry('custom-jail', [
+                $this->dashicon('admin-settings').__('Use the dedicated Blocklist message format and facility', 'wpf2b-addon-blocklist'),
+                __('When disabled, the add-on writes an unprefixed hard message through <tt>WP_FAIL2BAN_AUTH_LOG</tt>, so the main <tt>wordpress-hard</tt> filter can match it.', 'wpf2b-addon-blocklist'),
+                __('When enabled, the add-on adds the Blocklist prefix and uses the facility below. The shipped <tt>wpf2b-blocklist-hard</tt> filter matches that message; the main <tt>wordpress-hard</tt> filter does not.', 'wpf2b-addon-blocklist'),
+                $this->dashicon('warning').__('Enable this only after installing a dedicated jail with <tt>maxretry = 1</tt>. Its actions must ban locally and omit actions that report addresses to external services.', 'wpf2b-addon-blocklist'),
+                $this->reference(['WP_FAIL2BAN_ADDON_BLOCKLIST_CUSTOM_JAIL']),
+            ]),
+            $this->help_entry('logging-log-blocklist', [
+                $this->dashicon('admin-settings').__('Select the syslog facility for dedicated Blocklist messages', 'wpf2b-addon-blocklist'),
+                __('This has no effect unless Custom Jail is enabled. Shared mode continues to use <tt>WP_FAIL2BAN_AUTH_LOG</tt>.', 'wpf2b-addon-blocklist'),
+                __('The host logging service must route the selected facility, and the dedicated jail must read that destination. A separate facility can improve routing and visibility, but it does not isolate jail actions.', 'wpf2b-addon-blocklist'),
+                $this->reference(['WP_FAIL2BAN_ADDON_BLOCKLIST_LOG', 'WP_FAIL2BAN_ADDON_BLOCKLIST_CUSTOM_JAIL']),
+            ]),
+        ], [
+        '<div class="help-text-pre">',
+            __('A dedicated jail keeps acquired Blocklist intelligence out of ordinary jails whose actions report locally observed attacks to external services.', 'wpf2b-addon-blocklist'),
+            __('Enabling the custom-jail setting changes the message format and facility only. A host administrator must install the filter, create a ban-only jail, validate it, and reload <tt>fail2ban</tt>.', 'wpf2b-addon-blocklist'),
+            $this->see_also([
+                [
+                    'url' => \WP_fail2ban\Addon\Blocklist\wpf2b\v6\admin\settings\autogen\Linker::DOCS_LINK_BASE.'/configuration/coexistence.html',
+                    'text' => 'Coexisting with other blocklists',
+                    'title' => 'WP fail2ban Blocklist documentation',
+                ],
+                [
+                    'url' => \WP_fail2ban\Addon\Blocklist\wpf2b\v6\admin\settings\autogen\Linker::DOCS_LINK_BASE.'/configuration/fail2ban.html',
+                    'text' => 'Dedicated fail2ban jail',
+                    'title' => 'WP fail2ban Blocklist documentation',
+                ],
+            ]),
+        '</div>',
+        ], []);
 
-	/**
-	 * Constructor.
-	 *
-	 * @since 6.0.0
-	 * @throws void
-	 * @return void
-	 */
-	public function __construct() {
-		$this->__['addon-blocklist-settings'] = __( 'Blocklist', 'wpf2b-addon-blocklist' );
-		$this->__['addon-blocklist-ips']      = __( 'IPs', 'wpf2b-addon-blocklist' );
-		$this->__['ignore-ips']               = __( 'Ignore IPs', 'wpf2b-addon-blocklist' );
-		$this->__['addon-blocklist-advanced'] = __( 'Advanced', 'wpf2b-addon-blocklist' );
-		$this->__['custom-jail']              = __( 'Custom Jail', 'wpf2b-addon-blocklist' );
-		$this->__['logging-log-blocklist']    = __( 'Blocklist', 'wpf2b-addon-blocklist' );
+    }
 
-		parent::__construct( 'addon-blocklist-settings', $this->__['addon-blocklist-settings'] );
-	}
+    /**
+     * Constructor.
+     *
+     * @since 6.0.0
+     * @throws void
+     * @return void
+     */
+    public function __construct()
+    {
+        $this->__['addon-blocklist-settings']  = __('Blocklist', 'wpf2b-addon-blocklist');
+        $this->__['addon-blocklist-general']   = __('General', 'wpf2b-addon-blocklist');
+        $this->__['enabled']                   = __('Enabled', 'wpf2b-addon-blocklist');
+        $this->__['addon-blocklist-ips']       = __('IPs', 'wpf2b-addon-blocklist');
+        $this->__['ignore-ips']                = __('Ignore IPs', 'wpf2b-addon-blocklist');
+        $this->__['addon-blocklist-advanced']  = __('Advanced', 'wpf2b-addon-blocklist');
+        $this->__['custom-jail']               = __('Custom Jail', 'wpf2b-addon-blocklist');
+        $this->__['logging-log-blocklist']     = __('Blocklist', 'wpf2b-addon-blocklist');
 
-	/**
-	 * Add the settings to the admin page.
-	 *
-	 * @since 6.0.0
-	 * @throws void
-	 * @return void
-	 */
-	public function admin_init(): void {
-		$settings = array(
-			'addon-blocklist-ips'      => array(
-				'callback' => array( $this, 'section_addon_blocklist_ips' ),
-				'fields'   => array(
-					'ignore-ips' => array(
-						'callback' => array( $this, 'field_ignore_ips' ),
-					),
-				),
-			),
-			'addon-blocklist-advanced' => array(
-				'callback' => array( $this, 'section_addon_blocklist_advanced' ),
-				'fields'   => array(
-					'custom-jail'           => array(
-						'callback' => array( $this, 'field_custom_jail' ),
-					),
-					'logging-log-blocklist' => array(
-						'callback' => array( $this, 'field_logging_log_blocklist' ),
-					),
-				),
-			),
-		);
+        parent::__construct('addon-blocklist-settings', $this->__['addon-blocklist-settings']);
+    }
 
-		/**
-		 * Allows editing the settings before they are added
-		 *
-		 * @since 6.0.0
-		 * @param TabBaseSettingsType $settings The settings
-		 */
-		$settings = apply_filters( 'WP_fail2ban_Addon_Blocklist.admin.settings.TabBlocklist:admin_init#settings', $settings );
+    /**
+     * Add the settings to the admin page.
+     *
+     * @since 6.0.0
+     * @throws void
+     * @return void
+     */
+    public function admin_init(): void
+    {
+        $settings = [
+            'addon-blocklist-general' => [
+                'callback' => [$this, 'section_addon_blocklist_general'],
+                'fields' => [
+                    'enabled' => [
+                        'callback' => [$this, 'field_enabled'],
+                    ],
+                ],
+            ],
+            'addon-blocklist-ips' => [
+                'callback' => [$this, 'section_addon_blocklist_ips'],
+                'fields' => [
+                    'ignore-ips' => [
+                        'callback' => [$this, 'field_ignore_ips'],
+                    ],
+                ],
+            ],
+            'addon-blocklist-advanced' => [
+                'callback' => [$this, 'section_addon_blocklist_advanced'],
+                'fields' => [
+                    'custom-jail' => [
+                        'callback' => [$this, 'field_custom_jail'],
+                    ],
+                    'logging-log-blocklist' => [
+                        'callback' => [$this, 'field_logging_log_blocklist'],
+                    ],
+                ],
+            ],
+        ];
 
-		$this->addSettings( $settings, $this->settingsPage() );
+        /**
+         * Allows editing the settings before they are added
+         *
+         * @since 6.0.0
+         * @param TabBaseSettingsType $settings The settings
+         */
+        $settings = apply_filters('WP_fail2ban_Addon_Blocklist.admin.settings.TabBlocklist:admin_init#settings', $settings);
 
-		/**
-		 * Triggers after the settings are added
-		 *
-		 * @since 6.0.0
-		 * @param TabBaseSettingsType $settings The settings
-		 */
-		do_action( 'WP_fail2ban_Addon_Blocklist.admin.settings.TabBlocklist:admin_init#after', $settings );
+        $this->addSettings($settings, $this->settingsPage());
 
-		add_filter( 'WP_fail2ban.lib.Config:getDesc', array( $this, 'getDesc' ), 10, 2 );
-	}
+        /**
+         * Triggers after the settings are added
+         *
+         * @since 6.0.0
+         * @param TabBaseSettingsType $settings The settings
+         */
+        do_action('WP_fail2ban_Addon_Blocklist.admin.settings.TabBlocklist:admin_init#after', $settings);
 
-	/**
-	 * Get the sanitize defines.
-	 *
-	 * @since 6.0.0
-	 * @throws void
-	 * @return list<non-empty-string>
-	 */
-	protected function sanitizeDefines(): array {
-		return array(
-			'WP_FAIL2BAN_ADDON_BLOCKLIST_IGNORE_IPS',
-			'WP_FAIL2BAN_ADDON_BLOCKLIST_CUSTOM_JAIL',
-			'WP_FAIL2BAN_ADDON_BLOCKLIST_LOG',
-			'WP_FAIL2BAN_ADDON_BLOCKLIST_CUSTOM_JAIL',
-		);
-	}
+        add_filter('WP_fail2ban.lib.Config:getDesc', [$this, 'getDesc'], 10, 2);
+    }
 
-	/**
-	 * Section callback: IPs
-	 *
-	 * @since 6.0.0
-	 * @throws void
-	 * @return void
-	 */
-	public function section_addon_blocklist_ips(): void {
-		printf( '<p>%s</p>', __( 'Exclude protected addresses from Blocklist Network Service (BNS) deliveries before the add-on turns them into local ban messages.', 'wpf2b-addon-blocklist' ) );
-	}
+    /**
+     * Get the sanitize defines.
+     *
+     * @since 6.0.0
+     * @throws void
+     * @return list<non-empty-string>
+     */
+    protected function sanitizeDefines(): array
+    {
+        return [
+            'WP_FAIL2BAN_ADDON_BLOCKLIST_ENABLED',
+            'WP_FAIL2BAN_ADDON_BLOCKLIST_IGNORE_IPS',
+            'WP_FAIL2BAN_ADDON_BLOCKLIST_CUSTOM_JAIL',
+            'WP_FAIL2BAN_ADDON_BLOCKLIST_LOG',
+            'WP_FAIL2BAN_ADDON_BLOCKLIST_CUSTOM_JAIL',
+        ];
+    }
 
-	/**
-	 * Section callback: Advanced
-	 *
-	 * @since 6.0.0
-	 * @throws void
-	 * @return void
-	 */
-	public function section_addon_blocklist_advanced(): void {
-		printf( '<p>%s</p>', __( 'Choose whether service-delivered addresses use the standard hard-message path or a dedicated filter, jail, and syslog facility.', 'wpf2b-addon-blocklist' ) );
-	}
+    /**
+     * Section callback: General
+     *
+     * @since 6.0.0
+     * @throws void
+     * @return void
+     */
+    public function section_addon_blocklist_general(): void
+    {
+        echo '<p>'.__('Turn Blocklist participation on or off.', 'wpf2b-addon-blocklist').'</p>';
+    }
+
+    /**
+     * Section callback: IPs
+     *
+     * @since 6.0.0
+     * @throws void
+     * @return void
+     */
+    public function section_addon_blocklist_ips(): void
+    {
+        echo '<p>'.__('Exclude protected addresses from Blocklist Network Service (BNS) deliveries before the add-on turns them into local ban messages.', 'wpf2b-addon-blocklist').'</p>';
+    }
+
+    /**
+     * Section callback: Advanced
+     *
+     * @since 6.0.0
+     * @throws void
+     * @return void
+     */
+    public function section_addon_blocklist_advanced(): void
+    {
+        echo '<p>'.__('Choose whether service-delivered addresses use the standard hard-message path or a dedicated filter, jail, and syslog facility.', 'wpf2b-addon-blocklist').'</p>';
+    }
 
 
-	/**
-	 * Field callback: Ignore IPs
-	 *
-	 * @since 6.0.0
-	 * @throws void
-	 * @return void
-	 */
-	abstract public function field_ignore_ips(): void;
+    /**
+     * Field callback: Enabled
+     *
+     * @since 6.0.0
+     * @throws void
+     * @return void
+     */
+    abstract public function field_enabled(): void;
 
-	/**
-	 * Field callback: Custom Jail
-	 *
-	 * @since 6.0.0
-	 * @throws void
-	 * @return void
-	 */
-	abstract public function field_custom_jail(): void;
+    /**
+     * Field callback: Ignore IPs
+     *
+     * @since 6.0.0
+     * @throws void
+     * @return void
+     */
+    abstract public function field_ignore_ips(): void;
 
-	/**
-	 * Field callback: Blocklist
-	 *
-	 * @since 6.0.0
-	 * @throws void
-	 * @return void
-	 */
-	abstract public function field_logging_log_blocklist(): void;
+    /**
+     * Field callback: Custom Jail
+     *
+     * @since 6.0.0
+     * @throws void
+     * @return void
+     */
+    abstract public function field_custom_jail(): void;
+
+    /**
+     * Field callback: Blocklist
+     *
+     * @since 6.0.0
+     * @throws void
+     * @return void
+     */
+    abstract public function field_logging_log_blocklist(): void;
 }

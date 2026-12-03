@@ -1,17 +1,32 @@
 {
-	"repositories": [
+	"name": "wp-fail2ban/addon-blocklist",
+	"description": "Collaborative attack intelligence for WP fail2ban, enabling pre-emptive firewall bans using data from participating WordPress sites.",
+	"type": "wordpress-plugin",
+	"keywords": [
+		"wordpress",
+		"wordpress-plugin",
+		"wp-fail2ban",
+		"fail2ban",
+		"security",
+		"firewall",
+		"blocklist",
+		"threat-intelligence",
+		"attack-prevention",
+		"intrusion-prevention"
+	],
+	"license": "GPL-3.0-or-later",
+	"homepage": "https://addons.wp-fail2ban.com/blocklist",
+	"authors": [
 		{
-			"type": "vcs",
-			"url": "git@github.com:/wp-fail2ban/lib-activation.git"
-		},
-		{
-			"type": "vcs",
-			"url": "git@github.com:/wp-fail2ban/lib-logobox.git"
+			"name": "Charles Lecklider",
+			"email": "wordpress@invis.net",
+			"homepage": "https://invis.net/",
+			"role": "Developer"
 		}
 	],
 	"require": {
-		"wp-fail2ban/lib-activation": "^2.1",
-		"wp-fail2ban/lib-logobox": "1.0.0"
+		"php": ">=7.4.0",
+		"composer/installers": "^2.0"
 	},
 	"autoload": {
 		"psr-4": {
@@ -19,7 +34,13 @@
 		}
 	},
 	"config": {
+		"allow-plugins": {
+			"composer/installers": true
+		},
 		"autoloader-suffix": "WPf2bAddonBlocklist",
 		"classmap-authoritative": true
+	},
+	"extra": {
+		"installer-name": "wpf2b-addon-blocklist"
 	}
 }
